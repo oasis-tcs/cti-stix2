@@ -1,25 +1,88 @@
-name: Close Issue on Non-Default Branch Merge
+# Closes open issues that a pull request fixes when that pull request was
+# merged into a branch other than the default branch (for example v2.2-draft
+# or v2.1-errata01). GitHub only closes linked issues automatically for merges
+# into the default branch.
+#
+# Issues are taken from closing keywords in the PR title and description:
+# "Fixes #123", "Closes issue #123", "RESOLVES: #123", "Resolves <issue URL>".
+# References that do not state the issue is resolved, such as "Refs #123" or
+# "proposal for #123", are ignored. Each closed issue gets a short comment
+# naming the PR and the branch it was merged into.
+#
+# Runs daily on PRs merged in the last 48 hours, and can be run by hand for
+# specific PR numbers (backfill). It uses schedule and workflow_dispatch rather
+# than pull_request or pull_request_target: pull_request gets a read-only token
+# for PRs from forks, and pull_request_target is blocked by default for public
+# repositories. No code from pull requests is checked out or run.
+
+name: Close issues fixed in a non-default branch
 
 on:
-  pull_request:
-    types: [closed]
-    branches:
-      - develop
-      - 'release/**'
+  schedule:
+    - cron: "23 5 * * *"
+  workflow_dispatch:
+    inputs:
+      pr_numbers:
+        description: "Merged PR numbers to process, comma-separated (leave empty for the last 48 hours)"
+        required: false
+
+permissions:
+  issues: write
+  pull-requests: read
 
 jobs:
-  close-issue:
-    if: github.event.pull_request.merged == true
+  close-issues:
     runs-on: ubuntu-latest
-    permissions:
-      issues: write
     steps:
-      - name: Close referenced issues
+      - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PR_BODY: ${{ github.event.pull_request.body }}
-          REPO: ${{ github.repository }}
-        run: |
-          echo "$PR_BODY" | grep -oiE '(close|closes|closed|fix|fixes|fixed|resolve|resolves|resolved)[[:space:]]+#[0-9]+' | grep -oE '[0-9]+' | sort -u | while read -r issue_num; do
-            gh issue close "$issue_num" --repo "$REPO" --reason completed
-          done
+          PR_NUMBERS: ${{ github.event.inputs.pr_numbers }}
+        with:
+          script: |
+            const lookbackHours = 48;
+            const { owner, repo } = context.repo;
+            const issueUrl = `https://github\\.com/${owner}/${repo}/issues/`;
+            const keyword = new RegExp(
+              `\\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)\\s*:?\\s+(?:issue\\s+)?(?:#|${issueUrl})(\\d+)\\b`,
+              'gi');
+
+            const { data: repository } = await github.rest.repos.get({ owner, repo });
+            const defaultBranch = repository.default_branch;
+            const mergedIntoOtherBranch = pr => pr.merged_at && pr.base.ref !== defaultBranch;
+
+            let pulls = [];
+            const requested = (process.env.PR_NUMBERS || '').split(',').map(s => Number(s.trim())).filter(Boolean);
+            if (requested.length) {
+              for (const pull_number of requested) {
+                try {
+                  const { data } = await github.rest.pulls.get({ owner, repo, pull_number });
+                  if (mergedIntoOtherBranch(data)) pulls.push(data);
+                  else core.warning(`#${pull_number}: not merged into a non-default branch, skipped`);
+                } catch (error) {
+                  core.warning(`#${pull_number}: could not read this pull request: ${error.message}`);
+                }
+              }
+            } else {
+              const since = Date.now() - lookbackHours * 3600 * 1000;
+              const { data } = await github.rest.pulls.list({
+                owner, repo, state: 'closed', sort: 'updated', direction: 'desc', per_page: 100 });
+              pulls = data.filter(pr => mergedIntoOtherBranch(pr) && Date.parse(pr.merged_at) >= since);
+            }
+
+            for (const pr of pulls) {
+              const text = `${pr.title}\n${pr.body || ''}`;
+              const issues = [...new Set([...text.matchAll(keyword)].map(m => Number(m[1])))];
+              for (const issue_number of issues) {
+                try {
+                  const { data: issue } = await github.rest.issues.get({ owner, repo, issue_number });
+                  if (issue.pull_request || issue.state !== 'open') continue;
+                  await github.rest.issues.createComment({ owner, repo, issue_number,
+                    body: `Resolved by #${pr.number}, merged into \`${pr.base.ref}\`.` });
+                  await github.rest.issues.update({ owner, repo, issue_number,
+                    state: 'closed', state_reason: 'completed' });
+                  core.info(`PR #${pr.number}: closed issue #${issue_number}`);
+                } catch (error) {
+                  core.warning(`PR #${pr.number}: could not close #${issue_number}: ${error.message}`);
+                }
+              }
+            }
