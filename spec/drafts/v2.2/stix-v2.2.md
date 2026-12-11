@@ -3836,6 +3836,10 @@ The Indicator SDO contains a simple textual description, the Kill Chain Phases t
 
 Relationships from the Indicator can describe the malicious or suspicious behavior that it directly detects (Malware, Tool, and Attack Pattern). In addition, it may also imply the presence of a Campaigns, Intrusion Sets, and Threat Actors, etc.
 
+The **valid_from** and **valid_until** properties describe the time window in which the Indicator is considered a valid indicator of the behaviors it is related to or represents. This time window is distinct from revocation of the object (see [section 3.6](#versioning)). If the most recent version of an Indicator has the **revoked** property set to **true**, the Indicator **MUST NOT** be considered valid, regardless of the values of **valid_from** and **valid_until**.
+
+Conversely, an Indicator whose **valid_until** time has passed is not revoked. Its creator can still issue new versions of it, for example to extend the validity time window.
+
 ### 4.9.1 Properties <a id="indicator-properties"></a>
 
 <table border="1" cellspacing="0" cellpadding="6" width="100%">
@@ -3914,7 +3918,7 @@ Relationships from the Indicator can describe the malicious or suspicious behavi
   <tr>
     <td><strong>valid_until</strong> (optional)</td>
     <td><a class="stixtype" href="#timestamp">timestamp</a></td>
-    <td>The time at which this Indicator should no longer be considered a valid indicator of the behaviors it is related to or represents.<br /><br />If the <strong>valid_until</strong> property is omitted, then there is no constraint on the latest time for which the Indicator is valid.<br /><br />This <strong>MUST</strong> be greater than the timestamp in the <strong>valid_from</strong> property.</td>
+    <td>The time at which this Indicator should no longer be considered a valid indicator of the behaviors it is related to or represents.<br /><br />If the <strong>valid_until</strong> property is omitted, then there is no constraint on the latest time for which the Indicator is valid.<br /><br />This <strong>MUST</strong> be greater than the timestamp in the <strong>valid_from</strong> property.<br /><br />If an Indicator has been revoked using the <strong>revoked</strong> property then <strong>valid_until</strong> does not need to be separately updated as all versions of this Indicator are now revoked and thus not valid.</td>
   </tr>
   <tr>
     <td><strong>kill_chain_phases</strong> (optional)</td>
