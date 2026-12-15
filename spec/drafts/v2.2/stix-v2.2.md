@@ -243,7 +243,16 @@ The name "OASIS" is a trademark of [OASIS](https://www.oasis-open.org/), the own
     - 4.21.2 [Relationships](#tool-relationships)
   - 4.22 [Vulnerability](#vulnerability)
     - 4.22.1 [Properties](#vulnerability-properties)
+      - 4.22.1.1 [Identifier Namespaces](#vulnerability-identifier-namespaces)
     - 4.22.2 [Relationships](#vulnerability-relationships)
+    - 4.22.3 [Vulnerability Record Extension](#vulnerability-record-extension)
+      - 4.22.3.1 [Properties](#vulnerability-record-extension-properties)
+      - 4.22.3.2 [Vulnerability Affected Product Type](#vulnerability-affected-product-type)
+      - 4.22.3.3 [Vulnerability Identifier Relationship Type](#vulnerability-identifier-relationship-type)
+      - 4.22.3.4 [Vulnerability Metric Type](#vulnerability-metric-type)
+      - 4.22.3.5 [Vulnerability Record Type](#vulnerability-record-type)
+      - 4.22.3.6 [Vulnerability Version Change Type](#vulnerability-version-change-type)
+      - 4.22.3.7 [Vulnerability Version Status Type](#vulnerability-version-status-type)
 - 5. [STIX Relationship Objects](#stix-relationship-objects)
   - 5.1 [Relationship](#relationship)
     - 5.1.1 [Specification-Defined Relationships Summary](#specification-defined-relationships-summary)
@@ -6739,9 +6748,9 @@ Relationships are not restricted to those listed below. Relationships can be cre
 
 A Vulnerability is a weakness or defect in the requirements, designs, or implementations of the computational logic (e.g., code) found in software and some hardware components (e.g., firmware) that can be directly exploited to negatively impact the confidentiality, integrity, or availability of that system.
 
-CVE is a list of information security vulnerabilities and exposures that provides common names for publicly known problems \[[CVE](#cve)\]. For example, if a piece of malware exploits CVE-2015-12345, a Malware object could be linked to a Vulnerability object that references CVE-2015-12345.
+A Vulnerability SDO describes a vulnerability whether or not an external authority has assigned it an identifier. A producer can use the same object to describe a newly discovered vulnerability and later add identifiers from one or more registries. No registry, including CVE \[[CVE](#cve)\], is required or preferred.
 
-The Vulnerability SDO is primarily used to link to external definitions of vulnerabilities or to describe 0-day vulnerabilities that do not yet have an external definition. Typically, other SDOs assert relationships to Vulnerability objects when a specific vulnerability is targeted and exploited as part of malicious cyber activity. As such, Vulnerability objects can be used as a linkage to the asset management and compliance process.
+Other STIX Objects can refer to the Vulnerability to describe targeting, exploitation, or remediation. For example, a Malware object can have an *exploits* relationship to a Vulnerability before an advisory is published. The Vulnerability's **id** identifies the STIX object. A producer **MUST NOT** substitute an external identifier for a STIX **id**, **source_ref**, or **target_ref**.
 
 ### 4.22.1 Properties <a id="vulnerability-properties"></a>
 
@@ -6785,26 +6794,52 @@ The Vulnerability SDO is primarily used to link to external definitions of vulne
   </tr>
   <tr>
     <td><strong>external_references</strong> (optional)</td>
-    <td><span style="white-space: nowrap;"><span class="stixtype">list</span> of type <span class="stixtype">external-reference</span></span></td>
-    <td>A list of external references which refer to non-STIX information. This property <strong>MAY</strong> be used to provide one or more Vulnerability identifiers, such as a CVE ID [<a href="#cve">CVE</a>]. When specifying a CVE ID, the <strong>source_name</strong> property of the external reference <strong>MUST</strong> be set to <span class="stixliteral">cve</span> and the <strong>external_id</strong> property <strong>MUST</strong> be the exact CVE identifier.</td>
+    <td><a class="stixtype" href="#list">list</a> of type <a class="stixtype" href="#external-reference">external-reference</a></td>
+    <td>Specifies identifiers and supporting references. For each identifier, the producer <strong>MUST</strong> specify the issuing namespace in <strong>source_name</strong> and the canonical identifier in <strong>external_id</strong>, as defined in <a href="#vulnerability-identifier-namespaces">section 4.22.1.1</a>. Supporting references without an identifier follow <a href="#external-reference">section 2.6</a>.</td>
+  </tr>
+  <tr>
+    <td><strong>extensions</strong> (optional)</td>
+    <td><a class="stixtype" href="#dictionary">dictionary</a></td>
+    <td>The Vulnerability object defines the <a class="stixtype" href="#vulnerability-record-extension">vulnerability-record-ext</a> extension. Producers <strong>MAY</strong> also define their own extensions. Each dictionary key <strong>MUST</strong> be the predefined extension name or the identifier of an Extension Definition, as applicable. The corresponding value <strong>MUST</strong> contain the extension instance.</td>
   </tr>
   <tr>
     <td><strong>name</strong> (required)</td>
     <td><a class="stixtype" href="#string">string</a></td>
-    <td>A name or characterizing text used to identify the Vulnerability.</td>
+    <td>A name or characterizing text identifying the Vulnerability. The name <strong>MAY</strong> be an external identifier. Consumers <strong>MUST NOT</strong> interpret it as a machine-readable list of aliases.</td>
   </tr>
   <tr>
     <td><strong>description</strong> (optional)</td>
     <td><a class="stixtype" href="#string">string</a></td>
-    <td>A description that provides more details and context about the Vulnerability, potentially including its purpose and its key characteristics.</td>
+    <td>Describes the Vulnerability, its impact, and its key characteristics.</td>
   </tr>
 </table>
+
+#### 4.22.1.1 Identifier Namespaces <a id="vulnerability-identifier-namespaces"></a>
+
+The pair **source_name** and **external_id** identifies an external record. Producers **MUST** preserve the issuer's exact identifier, including case, punctuation, and leading zeroes. These rules also apply to identifiers in the [Vulnerability Record Extension](#vulnerability-record-extension). For the following namespaces, producers **MUST** use the indicated **source_name**.
+
+| **<span class="stixtr">Issuing namespace</span>** | **<span class="stixtr">source_name</span>** | **<span class="stixtr">Example external_id</span>** |
+|----|----|----|
+| Common Vulnerabilities and Exposures | `cve` | `CVE-2025-12345` |
+| Global CVE | `gcve` | `GCVE-65535-2025-0001` or `GCVE-65535-vendor/component-1` |
+| European Vulnerability Database | `euvd` | `EUVD-2025-12345` |
+| GitHub Security Advisories | `ghsa` | `GHSA-2345-6789-cfgh` |
+
+Producers **MUST** retain the GCVE Numbering Authority (GNA) component of a GCVE identifier and **MUST NOT** convert it to a CVE identifier. A GNA can assign its own suffix under [GCVE BCP-04](https://gcve.eu/bcp/gcve-bcp-04/). Consumers **MUST NOT** assume that the suffix consists of a year and a decimal sequence.
+
+The set of namespaces is open. Producers **SHOULD** use a stable, documented, lowercase name for other issuers, such as `pysec`, `rustsec`, or an organization-controlled domain for a local registry. Consumers **MUST** accept unfamiliar namespaces and **MUST NOT** impose the syntax of one registry on another. Identical **external_id** values in different namespaces do not establish identity.
+
+The issuing namespace is independent of the record format and the service that distributes it. For example, a GitHub advisory distributed in Open Source Vulnerabilities (OSV) format retains `ghsa` as its **source_name**. A National Vulnerability Database enrichment of a CVE retains `cve`. A producer **MAY** include a lookup URL as a supporting reference.
+
+A producer **MAY** associate multiple identifiers with one Vulnerability when evidence establishes that they describe the same vulnerability. A supporting advisory can cover several vulnerabilities. Its **description** **SHOULD** explain its role. Consumers **MUST NOT** infer equivalence from co-occurrence in **external_references**. Weakness classifications, product identifiers, severity vectors, and exploit identifiers **MUST NOT** be treated as vulnerability aliases.
 
 ### 4.22.2 Relationships <a id="vulnerability-relationships"></a>
 
 These are the relationships explicitly defined between the Vulnerability object and other STIX Objects. The first section lists the embedded relationships by property name along with their corresponding target. The rest of the table identifies the relationships that can be made from this object type to another object type by way of the Relationship object. The reverse relationships section illustrates the relationships targeting this object type from another object type. They are included here for convenience. For their definitions, please see the "Source" object.
 
 Relationships are not restricted to those listed below. Relationships can be created between any objects using the <span class="stixliteral">related-to</span> relationship type or, as with open vocabularies, user-defined names.
+
+Producers **SHOULD** use separate Vulnerability objects for identifiers with overlapping but unequal scope. They **MAY** link the objects with a *related-to* Relationship and **SHOULD** preserve the publisher's assertion in the [identifier relationship](#vulnerability-identifier-relationship-type) of the source record. A *duplicate-of* Relationship requires an actual duplicate. Consumers **MUST NOT** automatically merge objects on the basis of uncertain, conflicting, subset, superset, or overlap assertions.
 
 <table border="1" cellspacing="0" cellpadding="6" width="100%">
   <tr>
@@ -6817,6 +6852,10 @@ Relationships are not restricted to those listed below. Relationships can be cre
   <tr>
     <td><strong>object_marking_refs</strong></td>
     <td><span class="stixtype">list</span> of type <span class="stixtype">identifier</span> (of type <span class="stixtype">marking-definition</span>)</td>
+  </tr>
+  <tr>
+    <td><strong>provider_ref</strong> (in each <a href="#vulnerability-record-type">Vulnerability Record</a>)</td>
+    <td><a class="stixtype" href="#identifier">identifier</a> (of type <a class="stixtype" href="#identity">identity</a>)</td>
   </tr>
 </table>
 
@@ -6891,6 +6930,594 @@ Relationships are not restricted to those listed below. Relationships can be cre
       "external_id": "CVE-2016-1234"
     }
   ]
+}
+```
+
+### 4.22.3 Vulnerability Record Extension <a id="vulnerability-record-extension"></a>
+
+**Type Name:** <span class="stixtype">vulnerability-record-ext</span>
+
+The Vulnerability Record Extension captures source-specific information about a Vulnerability. The key for this extension in the **extensions** dictionary **MUST** be <span class="stixliteral">vulnerability-record-ext</span>. This [predefined object extension](#predefined-object-extensions) applies only to Vulnerability objects. It uses neither an [Extension Definition](#extension-definition) identifier nor an **extension_type** property.
+
+A producer **MAY** include only the identifier and format of a source record. Producers can add assessments independently and reference the original document without reproducing all of its contents.
+
+#### 4.22.3.1 Properties <a id="vulnerability-record-extension-properties"></a>
+
+<table border="1" cellspacing="0" cellpadding="6" width="100%">
+  <tr>
+    <th><span class="stixtr">Property Name</span></th>
+    <th><span class="stixtr">Type</span></th>
+    <th><span class="stixtr">Description</span></th>
+  </tr>
+  <tr>
+    <td><strong>vulnerability_records</strong> (required)</td>
+    <td><a class="stixtype" href="#list">list</a> of type <a class="stixtype" href="#vulnerability-record-type">vulnerability-record-type</a></td>
+    <td>Specifies one or more source records about this Vulnerability. Producers <strong>MUST</strong> keep assertions with different attribution in separate records, even when they share an external identifier.</td>
+  </tr>
+</table>
+
+#### 4.22.3.2 Vulnerability Affected Product Type <a id="vulnerability-affected-product-type"></a>
+
+**Type Name:** <span class="stixtype">vulnerability-affected-product-type</span>
+
+An affected product describes a publisher's assessment of a product or package. Each status **MUST** be one of `affected`, `unaffected`, or `unknown`. A consumer **MUST NOT** infer that a product is unaffected from the absence of a matching version or a normalized range.
+
+##### Properties <a id="vulnerability-affected-product-properties"></a>
+
+<table border="1" cellspacing="0" cellpadding="6" width="100%">
+  <tr>
+    <th><span class="stixtr">Property Name</span></th>
+    <th><span class="stixtr">Type</span></th>
+    <th><span class="stixtr">Description</span></th>
+  </tr>
+  <tr>
+    <td><strong>product</strong> (required)</td>
+    <td><a class="stixtype" href="#string">string</a></td>
+    <td>The product or package name reported by the source.</td>
+  </tr>
+  <tr>
+    <td><strong>vendor</strong> (optional)</td>
+    <td><a class="stixtype" href="#string">string</a></td>
+    <td>The vendor of the product.</td>
+  </tr>
+  <tr>
+    <td><strong>ecosystem</strong> (optional)</td>
+    <td><a class="stixtype" href="#string">string</a></td>
+    <td>The package ecosystem, for example, <span class="stixliteral">PyPI</span>.</td>
+  </tr>
+  <tr>
+    <td><strong>package_name</strong> (optional)</td>
+    <td><a class="stixtype" href="#string">string</a></td>
+    <td>The package name within its ecosystem.</td>
+  </tr>
+  <tr>
+    <td><strong>purl</strong> (optional)</td>
+    <td><a class="stixtype" href="#string">string</a></td>
+    <td>The Package URL, including any qualifiers and subpath.</td>
+  </tr>
+  <tr>
+    <td><strong>cpes</strong> (optional)</td>
+    <td><a class="stixtype" href="#list">list</a> of type <a class="stixtype" href="#string">string</a></td>
+    <td>Common Platform Enumeration (CPE) names for the product. Preserve complex applicability expressions in <strong>native_record</strong>.</td>
+  </tr>
+  <tr>
+    <td><strong>default_status</strong> (optional)</td>
+    <td><a class="stixtype" href="#string">string</a></td>
+    <td>The status when no entry in <strong>versions</strong> matches. Omission makes no default assertion.</td>
+  </tr>
+  <tr>
+    <td><strong>versions</strong> (optional)</td>
+    <td><a class="stixtype" href="#list">list</a> of type <a class="stixtype" href="#vulnerability-version-status-type">vulnerability-version-status-type</a></td>
+    <td>The status of individual versions or version ranges.</td>
+  </tr>
+</table>
+
+#### 4.22.3.3 Vulnerability Identifier Relationship Type <a id="vulnerability-identifier-relationship-type"></a>
+
+**Type Name:** <span class="stixtype">vulnerability-identifier-relationship-type</span>
+
+An identifier relationship records a publisher's assertion about two external identifiers. A STIX [Relationship](#relationship) expresses the STIX producer's assertion about two STIX Objects. A publisher's assertion does not create a STIX Relationship or define a new STIX relationship type.
+
+##### Properties <a id="vulnerability-identifier-relationship-properties"></a>
+
+<table border="1" cellspacing="0" cellpadding="6" width="100%">
+  <tr>
+    <th><span class="stixtr">Property Name</span></th>
+    <th><span class="stixtr">Type</span></th>
+    <th><span class="stixtr">Description</span></th>
+  </tr>
+  <tr>
+    <td><strong>relationship_type</strong> (required)</td>
+    <td><a class="stixtype" href="#string">string</a></td>
+    <td>The relationship verb as supplied by the source. Producers <strong>MUST</strong> preserve the meaning and direction of the assertion, including unfamiliar verbs.</td>
+  </tr>
+  <tr>
+    <td><strong>target</strong> (required)</td>
+    <td><a class="stixtype" href="#external-reference">external-reference</a></td>
+    <td>The destination identifier. <strong>external_id</strong> is required.</td>
+  </tr>
+  <tr>
+    <td><strong>source</strong> (optional)</td>
+    <td><a class="stixtype" href="#external-reference">external-reference</a></td>
+    <td>The originating identifier if different from <strong>record_reference</strong>. <strong>external_id</strong> is required when present. If omitted, <strong>record_reference</strong> is the origin.</td>
+  </tr>
+  <tr>
+    <td><strong>description</strong> (optional)</td>
+    <td><a class="stixtype" href="#string">string</a></td>
+    <td>Evidence, qualifications, or the scope of the assertion.</td>
+  </tr>
+</table>
+
+For [GCVE BCP-05](https://gcve.eu/bcp/gcve-bcp-05/), map `type`, `destId`, and optional `srcId` to **relationship_type**, **target**, and **source**, respectively. Supply the namespace of each identifier. Preserve the verbs `equal`, `not equal`, `possibly_related`, `related`, `subset`, `superset`, `overlap`, `opposes`, and `not_applicable`. The last two express disagreement and product-specific inapplicability, respectively.
+
+For [OSV](https://ossf.github.io/osv-schema/), map `aliases` to `equal` only for identifiers of the same vulnerability. Map `related` to `related` and `upstream` to `upstream`. Keep the attribution of correlations made by aggregators.
+
+#### 4.22.3.4 Vulnerability Metric Type <a id="vulnerability-metric-type"></a>
+
+**Type Name:** <span class="stixtype">vulnerability-metric-type</span>
+
+A metric represents one assessment by the publisher of the containing record. At least one of **score**, **vector**, or **data** **MUST** be present. Producers **MUST** preserve independent assessments and their product scope in separate records or in **data**.
+
+##### Properties <a id="vulnerability-metric-properties"></a>
+
+<table border="1" cellspacing="0" cellpadding="6" width="100%">
+  <tr>
+    <th><span class="stixtr">Property Name</span></th>
+    <th><span class="stixtr">Type</span></th>
+    <th><span class="stixtr">Description</span></th>
+  </tr>
+  <tr>
+    <td><strong>metric_type</strong> (required)</td>
+    <td><a class="stixtype" href="#string">string</a></td>
+    <td>The kind of assessment. Suggested values include <span class="stixliteral">cvss</span>, <span class="stixliteral">epss</span>, and <span class="stixliteral">ssvc</span>. Other metric types <strong>MAY</strong> be used.</td>
+  </tr>
+  <tr>
+    <td><strong>version</strong> (optional)</td>
+    <td><a class="stixtype" href="#string">string</a></td>
+    <td>The version of the metric specification. Required for <span class="stixliteral">cvss</span>.</td>
+  </tr>
+  <tr>
+    <td><strong>score</strong> (optional)</td>
+    <td><a class="stixtype" href="#float">float</a></td>
+    <td>The numeric result. Required for <span class="stixliteral">cvss</span> and <span class="stixliteral">epss</span>.</td>
+  </tr>
+  <tr>
+    <td><strong>vector</strong> (optional)</td>
+    <td><a class="stixtype" href="#string">string</a></td>
+    <td>The assessment vector. Required for <span class="stixliteral">cvss</span>.</td>
+  </tr>
+  <tr>
+    <td><strong>severity</strong> (optional)</td>
+    <td><a class="stixtype" href="#string">string</a></td>
+    <td>The qualitative severity assigned by the publisher.</td>
+  </tr>
+  <tr>
+    <td><strong>percentile</strong> (optional)</td>
+    <td><a class="stixtype" href="#float">float</a></td>
+    <td>The fractional percentile, between 0 and 1 inclusive.</td>
+  </tr>
+  <tr>
+    <td><strong>assessed</strong> (optional)</td>
+    <td><a class="stixtype" href="#timestamp">timestamp</a></td>
+    <td>When the assessment was made. Required for <span class="stixliteral">epss</span>.</td>
+  </tr>
+  <tr>
+    <td><strong>data</strong> (optional)</td>
+    <td><a class="stixtype" href="#dictionary">dictionary</a></td>
+    <td>Native assessment details, including decision points for <span class="stixliteral">ssvc</span>. Required for <span class="stixliteral">ssvc</span>.</td>
+  </tr>
+</table>
+
+For `cvss`, **version** **MUST** be `2.0`, `3.0`, `3.1`, or `4.0`. The **score** **MUST** be between 0 and 10 inclusive. Producers **MUST** validate the vector and its score using the [FIRST Common Vulnerability Scoring System](https://www.first.org/cvss/) specification for the declared version.
+
+For `epss`, **score** **MUST** be a probability between 0 and 1 inclusive as of **assessed**. The [Exploit Prediction Scoring System](https://www.first.org/epss/) measures likelihood of exploitation. For `ssvc`, producers **MUST** preserve the Stakeholder-Specific Vulnerability Categorization decision points in **data**.
+
+#### 4.22.3.5 Vulnerability Record Type <a id="vulnerability-record-type"></a>
+
+**Type Name:** <span class="stixtype">vulnerability-record-type</span>
+
+A Vulnerability Record groups assertions made by one publisher about the Vulnerability. Consumers **MUST NOT** assume that records sharing an external identifier have the same publisher.
+
+The dates in this record describe the source's lifecycle. Producers **MUST** use **created** and **modified** for the STIX object's own version history. A reservation date does not establish a disclosure date. The rejection or withdrawal of one record does not automatically revoke the Vulnerability SDO.
+
+##### Properties <a id="vulnerability-record-properties"></a>
+
+<table border="1" cellspacing="0" cellpadding="6" width="100%">
+  <tr>
+    <th><span class="stixtr">Property Name</span></th>
+    <th><span class="stixtr">Type</span></th>
+    <th><span class="stixtr">Description</span></th>
+  </tr>
+  <tr>
+    <td><strong>record_reference</strong> (required)</td>
+    <td><a class="stixtype" href="#external-reference">external-reference</a></td>
+    <td>Identifies the original record by <strong>source_name</strong> and <strong>external_id</strong>, both required. A <strong>url</strong>, <strong>description</strong>, and <strong>hashes</strong> can provide retrieval, scope, and integrity information.</td>
+  </tr>
+  <tr>
+    <td><strong>record_format</strong> (required)</td>
+    <td><a class="stixtype" href="#string">string</a></td>
+    <td>The format of the source record. Suggested values include <span class="stixliteral">cve</span>, <span class="stixliteral">gcve</span>, <span class="stixliteral">osv</span>, <span class="stixliteral">csaf</span>, <span class="stixliteral">euvd</span>, and <span class="stixliteral">vendor</span>. Other formats <strong>MAY</strong> be used.</td>
+  </tr>
+  <tr>
+    <td><strong>record_format_version</strong> (optional)</td>
+    <td><a class="stixtype" href="#string">string</a></td>
+    <td>The upstream format version. Producers <strong>SHOULD</strong> include it when supplied and <strong>MUST NOT</strong> guess it. It remains optional when <strong>native_record</strong> is present.</td>
+  </tr>
+  <tr>
+    <td><strong>provider_ref</strong> (optional)</td>
+    <td><a class="stixtype" href="#identifier">identifier</a></td>
+    <td>The identifier of the <a href="#identity">Identity</a> responsible for this record or container. Producers <strong>SHOULD</strong> include it whenever the publisher is known. The Vulnerability’s <strong>created_by_ref</strong> identifies the STIX producer.</td>
+  </tr>
+  <tr>
+    <td><strong>role</strong> (optional)</td>
+    <td><a class="stixtype" href="#string">string</a></td>
+    <td>The publisher’s role for this record. Suggested values include <span class="stixliteral">cna</span>, <span class="stixliteral">adp</span>, <span class="stixliteral">gna</span>, <span class="stixliteral">vendor</span>, and <span class="stixliteral">aggregator</span>.</td>
+  </tr>
+  <tr>
+    <td><strong>record_type</strong> (optional)</td>
+    <td><a class="stixtype" href="#string">string</a></td>
+    <td>The source’s semantic category, including any unfamiliar GCVE <strong>recordType</strong> value.</td>
+  </tr>
+  <tr>
+    <td><strong>record_status</strong> (optional)</td>
+    <td><a class="stixtype" href="#string">string</a></td>
+    <td>The source’s lifecycle state, preserving spelling and case, for example, <span class="stixliteral">PUBLISHED</span> or <span class="stixliteral">REJECTED</span>.</td>
+  </tr>
+  <tr>
+    <td><strong>reserved</strong> (optional)</td>
+    <td><a class="stixtype" href="#timestamp">timestamp</a></td>
+    <td>When the identifier was reserved.</td>
+  </tr>
+  <tr>
+    <td><strong>published</strong> (optional)</td>
+    <td><a class="stixtype" href="#timestamp">timestamp</a></td>
+    <td>When the source first published the record.</td>
+  </tr>
+  <tr>
+    <td><strong>updated</strong> (optional)</td>
+    <td><a class="stixtype" href="#timestamp">timestamp</a></td>
+    <td>When the source last updated the record.</td>
+  </tr>
+  <tr>
+    <td><strong>withdrawn</strong> (optional)</td>
+    <td><a class="stixtype" href="#timestamp">timestamp</a></td>
+    <td>When the source withdrew the record.</td>
+  </tr>
+  <tr>
+    <td><strong>affected</strong> (optional)</td>
+    <td><a class="stixtype" href="#list">list</a> of type <a class="stixtype" href="#vulnerability-affected-product-type">vulnerability-affected-product-type</a></td>
+    <td>The source’s assessments of product applicability.</td>
+  </tr>
+  <tr>
+    <td><strong>metrics</strong> (optional)</td>
+    <td><a class="stixtype" href="#list">list</a> of type <a class="stixtype" href="#vulnerability-metric-type">vulnerability-metric-type</a></td>
+    <td>Severity, prediction, or prioritization assessments from this source.</td>
+  </tr>
+  <tr>
+    <td><strong>weaknesses</strong> (optional)</td>
+    <td><a class="stixtype" href="#list">list</a> of type <a class="stixtype" href="#external-reference">external-reference</a></td>
+    <td>Weakness classifications. Each entry <strong>MUST</strong> include an <strong>external_id</strong>, for example, <span class="stixliteral">CWE-79</span> with <strong>source_name</strong> <span class="stixliteral">cwe</span>.</td>
+  </tr>
+  <tr>
+    <td><strong>relationships</strong> (optional)</td>
+    <td><a class="stixtype" href="#list">list</a> of type <a class="stixtype" href="#vulnerability-identifier-relationship-type">vulnerability-identifier-relationship-type</a></td>
+    <td>The source’s assertions about relationships between external identifiers.</td>
+  </tr>
+  <tr>
+    <td><strong>native_record</strong> (optional)</td>
+    <td><a class="stixtype" href="#dictionary">dictionary</a></td>
+    <td>The original record, a source container, or an excerpt described in <strong>record_reference.description</strong>. A producer forwarding native data <strong>MUST</strong> preserve unrecognized fields.</td>
+  </tr>
+</table>
+
+When a document covers several vulnerabilities, the normalized assertions in each SDO **MUST** apply only to that Vulnerability. A producer including such a document in full in **native_record** **MUST** describe its scope in **record_reference.description**. If the source cannot be represented losslessly as a [dictionary](#dictionary), the producer can reference the original document using **record_reference.url**.
+
+**Examples of source mappings**
+
+The following examples illustrate how to map a source without duplicating its entire schema. **record_reference.source_name** identifies the issuing namespace. **record_format** identifies the representation received by the producer.
+
+| **<span class="stixtr">Source</span>** | **<span class="stixtr">source_name</span>** | **<span class="stixtr">record_format</span>** | **<span class="stixtr">Mapping</span>** |
+|----|----|----|----|
+| [CVE Record Format](https://github.com/CVEProject/cve-schema) | `cve` | `cve` | Use `cveMetadata.cveId` and `dataVersion`. Create separate records for the CVE Numbering Authority (`containers.cna`) and each Authorized Data Publisher (`containers.adp[]`). Map their assessments to **affected**, **metrics**, and **weaknesses**. |
+| GCVE | `gcve` | `gcve` | Use each `x_gcve[]` entry's `vulnId`, `recordType`, relationships, and GNA attribution. Use the GCVE BCP version for **record_format_version** and retain the enclosing CVE `dataVersion` in **native_record**. |
+| [European Vulnerability Database](https://euvd.enisa.europa.eu/) | `euvd` | `euvd` | Use the EUVD identifier. Map the source's products, scores, and dates to **affected**, **metrics**, and the corresponding record timestamps. |
+| GitHub advisory distributed as OSV | `ghsa` | `osv` | Use `id` and `schema_version`. Map `modified` to **updated**, package information to **affected**, and identifier assertions to **relationships**. Other OSV issuers use their own namespaces. |
+| Vendor advisory in [CSAF](https://docs.oasis-open.org/csaf/csaf/v2.0/csaf-v2.0.html) | Vendor namespace | `csaf` | Use the advisory identifier in `document.tracking.id`. Retain product trees, remediations, and product-specific VEX statements in **native_record**. A product's `not_affected` status applies only to that product. |
+
+#### 4.22.3.6 Vulnerability Version Change Type <a id="vulnerability-version-change-type"></a>
+
+**Type Name:** <span class="stixtype">vulnerability-version-change-type</span>
+
+A version change specifies a transition within a version range. The new status applies from **at** until the next change or the end of the range.
+
+##### Properties <a id="vulnerability-version-change-properties"></a>
+
+<table border="1" cellspacing="0" cellpadding="6" width="100%">
+  <tr>
+    <th><span class="stixtr">Property Name</span></th>
+    <th><span class="stixtr">Type</span></th>
+    <th><span class="stixtr">Description</span></th>
+  </tr>
+  <tr>
+    <td><strong>at</strong> (required)</td>
+    <td><a class="stixtype" href="#string">string</a></td>
+    <td>The version at which the new status takes effect. It <strong>MUST</strong> fall within the containing range.</td>
+  </tr>
+  <tr>
+    <td><strong>status</strong> (required)</td>
+    <td><a class="stixtype" href="#string">string</a></td>
+    <td>The new status. The value <strong>MUST</strong> be <span class="stixliteral">affected</span>, <span class="stixliteral">unaffected</span>, or <span class="stixliteral">unknown</span>.</td>
+  </tr>
+</table>
+
+#### 4.22.3.7 Vulnerability Version Status Type <a id="vulnerability-version-status-type"></a>
+
+**Type Name:** <span class="stixtype">vulnerability-version-status-type</span>
+
+A version status specifies an exact version or a range. A range **MUST** specify **version_type** and exactly one of **less_than** and **less_than_or_equal**. Without either upper bound, **version** specifies an exact version and **changes** **MUST NOT** be present.
+
+##### Properties <a id="vulnerability-version-status-properties"></a>
+
+<table border="1" cellspacing="0" cellpadding="6" width="100%">
+  <tr>
+    <th><span class="stixtr">Property Name</span></th>
+    <th><span class="stixtr">Type</span></th>
+    <th><span class="stixtr">Description</span></th>
+  </tr>
+  <tr>
+    <td><strong>version</strong> (required)</td>
+    <td><a class="stixtype" href="#string">string</a></td>
+    <td>The exact version or inclusive lower bound of a range.</td>
+  </tr>
+  <tr>
+    <td><strong>status</strong> (required)</td>
+    <td><a class="stixtype" href="#string">string</a></td>
+    <td>The status at <strong>version</strong>. The value <strong>MUST</strong> be <span class="stixliteral">affected</span>, <span class="stixliteral">unaffected</span>, or <span class="stixliteral">unknown</span>.</td>
+  </tr>
+  <tr>
+    <td><strong>version_type</strong> (optional)</td>
+    <td><a class="stixtype" href="#string">string</a></td>
+    <td>The version comparison method, for example, <span class="stixliteral">semver</span>, <span class="stixliteral">rpm</span>, <span class="stixliteral">maven</span>, <span class="stixliteral">git</span>, or <span class="stixliteral">custom</span>. Required for a range.</td>
+  </tr>
+  <tr>
+    <td><strong>less_than</strong> (optional)</td>
+    <td><a class="stixtype" href="#string">string</a></td>
+    <td>The exclusive upper bound of a range.</td>
+  </tr>
+  <tr>
+    <td><strong>less_than_or_equal</strong> (optional)</td>
+    <td><a class="stixtype" href="#string">string</a></td>
+    <td>The inclusive upper bound of a range.</td>
+  </tr>
+  <tr>
+    <td><strong>changes</strong> (optional)</td>
+    <td><a class="stixtype" href="#list">list</a> of type <a class="stixtype" href="#vulnerability-version-change-type">vulnerability-version-change-type</a></td>
+    <td>Changes to the initial status within the range.</td>
+  </tr>
+</table>
+
+Consumers **MUST** compare versions using the declared method. When the method is unknown, the applicability of the range is undetermined. Consumers **MUST NOT** fall back to lexical comparison.
+
+Producers **MUST** preserve complex CPE applicability expressions and OSV event ranges in **native_record** when normalized fields cannot express their full semantics. This includes Git repository context and the meaning of `introduced`, `fixed`, `last_affected`, and `limit` events. An OSV `fixed` boundary **MUST NOT** become an inclusive upper bound.
+
+**Examples**
+
+*A GitHub advisory published in OSV format*
+
+The producer knows the advisory identifier and the format in which it was received. The source supplies no format version. The producer can still include the record and identify the same vulnerability in a second registry.
+
+```JSON
+{
+  "type": "vulnerability",
+  "spec_version": "2.2",
+  "id": "vulnerability--7579e5e3-7d53-4d4a-9e83-f5731fded08b",
+  "created": "2026-10-15T12:00:00.000Z",
+  "modified": "2026-10-15T12:00:00.000Z",
+  "name": "Example package vulnerability",
+  "external_references": [
+    { "source_name": "ghsa", "external_id": "GHSA-2345-6789-cfgh" },
+    { "source_name": "euvd", "external_id": "EUVD-2025-12345" }
+  ],
+  "extensions": {
+    "vulnerability-record-ext": {
+      "vulnerability_records": [
+        {
+          "record_reference": {
+            "source_name": "ghsa",
+            "external_id": "GHSA-2345-6789-cfgh"
+          },
+          "record_format": "osv"
+        }
+      ]
+    }
+  }
+}
+```
+
+*A publisher's assertion of equivalence*
+
+In this synthetic example the GNA asserts that its identifier and a local identifier describe the same vulnerability. The producer includes both identifiers in **external_references** so that consumers can read them independently of the extension.
+
+```JSON
+{
+  "type": "vulnerability",
+  "spec_version": "2.2",
+  "id": "vulnerability--a3812b35-daa5-426d-8488-2e2d98c05ff4",
+  "created": "2026-10-15T12:00:00.000Z",
+  "modified": "2026-10-15T12:00:00.000Z",
+  "created_by_ref": "identity--dd34bf18-524b-477f-a39c-0df6fc221720",
+  "name": "Example document reader vulnerability",
+  "external_references": [
+    {
+      "source_name": "gcve",
+      "external_id": "GCVE-65535-vendor/component-1"
+    },
+    {
+      "source_name": "security.example.org",
+      "external_id": "research:parser/0007"
+    }
+  ],
+  "extensions": {
+    "vulnerability-record-ext": {
+      "vulnerability_records": [
+        {
+          "record_reference": {
+            "source_name": "gcve",
+            "external_id": "GCVE-65535-vendor/component-1"
+          },
+          "record_format": "gcve",
+          "record_format_version": "1.8",
+          "role": "gna",
+          "record_type": "advisory",
+          "relationships": [
+            {
+              "relationship_type": "equal",
+              "target": {
+                "source_name": "security.example.org",
+                "external_id": "research:parser/0007"
+              }
+            }
+          ],
+          "provider_ref": "identity--dd34bf18-524b-477f-a39c-0df6fc221723"
+        }
+      ]
+    }
+  }
+}
+```
+
+*Independent publishers and partially overlapping scope*
+
+In this synthetic example the CNA has withdrawn its record. The STIX producer retains the ADP's earlier assessment with its original attribution. The withdrawal does not revoke the SDO.
+
+```JSON
+{
+  "type": "vulnerability",
+  "spec_version": "2.2",
+  "id": "vulnerability--cabbfb39-1850-4288-9c0f-9620231059ee",
+  "created": "2026-10-15T12:00:00.000Z",
+  "modified": "2026-10-15T12:00:00.000Z",
+  "created_by_ref": "identity--dd34bf18-524b-477f-a39c-0df6fc221720",
+  "name": "Example parser vulnerability",
+  "external_references": [
+    {
+      "source_name": "cve",
+      "external_id": "CVE-2025-12345"
+    }
+  ],
+  "extensions": {
+    "vulnerability-record-ext": {
+      "vulnerability_records": [
+        {
+          "record_reference": {
+            "source_name": "cve",
+            "external_id": "CVE-2025-12345"
+          },
+          "record_format": "cve",
+          "record_format_version": "5.2.0",
+          "role": "cna",
+          "record_status": "REJECTED",
+          "withdrawn": "2025-02-01T00:00:00.000Z",
+          "provider_ref": "identity--dd34bf18-524b-477f-a39c-0df6fc221721"
+        },
+        {
+          "record_reference": {
+            "source_name": "cve",
+            "external_id": "CVE-2025-12345"
+          },
+          "record_format": "cve",
+          "record_format_version": "5.2.0",
+          "role": "adp",
+          "published": "2025-01-20T00:00:00.000Z",
+          "metrics": [
+            {
+              "metric_type": "cvss",
+              "version": "3.1",
+              "score": 9.8,
+              "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+            }
+          ],
+          "provider_ref": "identity--dd34bf18-524b-477f-a39c-0df6fc221722",
+          "affected": [
+            {
+              "product": "example-parser",
+              "versions": [
+                {
+                  "version": "1.0.0",
+                  "status": "affected",
+                  "version_type": "semver",
+                  "less_than": "1.2.3"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
+```
+
+A GNA describes a broader set of issues that overlaps the parser vulnerability. The producer uses a separate Vulnerability so that the ADP's version range and score remain scoped to the parser. The GNA's **overlap** assertion relates external identifiers.
+
+```JSON
+{
+  "type": "vulnerability",
+  "spec_version": "2.2",
+  "id": "vulnerability--372009e6-b215-4460-8ec7-43a62b5541a0",
+  "created": "2026-10-15T12:00:00.000Z",
+  "modified": "2026-10-15T12:00:00.000Z",
+  "created_by_ref": "identity--dd34bf18-524b-477f-a39c-0df6fc221720",
+  "name": "Example parser and related component issues",
+  "external_references": [
+    {
+      "source_name": "gcve",
+      "external_id": "GCVE-65535-2025-0002"
+    }
+  ],
+  "extensions": {
+    "vulnerability-record-ext": {
+      "vulnerability_records": [
+        {
+          "record_reference": {
+            "source_name": "gcve",
+            "external_id": "GCVE-65535-2025-0002"
+          },
+          "record_format": "gcve",
+          "record_type": "analysis",
+          "role": "gna",
+          "record_status": "PUBLISHED",
+          "relationships": [
+            {
+              "relationship_type": "overlap",
+              "target": {
+                "source_name": "cve",
+                "external_id": "CVE-2025-12345"
+              },
+              "description": "The GNA asserts that this record overlaps CVE-2025-12345 without describing the same scope."
+            }
+          ],
+          "provider_ref": "identity--dd34bf18-524b-477f-a39c-0df6fc221723"
+        }
+      ]
+    }
+  }
+}
+```
+
+The producer separately asserts a *related-to* Relationship between the two STIX Objects.
+
+```JSON
+{
+  "type": "relationship",
+  "spec_version": "2.2",
+  "id": "relationship--2f614ea1-b416-4f29-ab12-ec8b9ddba805",
+  "created": "2026-10-15T12:00:00.000Z",
+  "modified": "2026-10-15T12:00:00.000Z",
+  "created_by_ref": "identity--dd34bf18-524b-477f-a39c-0df6fc221720",
+  "relationship_type": "related-to",
+  "source_ref": "vulnerability--372009e6-b215-4460-8ec7-43a62b5541a0",
+  "target_ref": "vulnerability--cabbfb39-1850-4288-9c0f-9620231059ee"
 }
 ```
 
