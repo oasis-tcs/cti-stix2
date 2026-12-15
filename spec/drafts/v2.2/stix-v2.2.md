@@ -380,45 +380,47 @@ The name "OASIS" is a trademark of [OASIS](https://www.oasis-open.org/), the own
   - 10.10 [Event Type Vocabulary](#event-type-vocabulary)
   - 10.11 [Extension Type Enumeration](#extension-type-enumeration)
   - 10.12 [External Impact Vocabulary](#external-impact-vocabulary)
-  - 10.13 [Grouping Context Vocabulary](#grouping-context-vocabulary)
-  - 10.14 [Hashing Algorithm Vocabulary](#hashing-algorithm-vocabulary)
-  - 10.15 [Identity Class Vocabulary](#identity-class-vocabulary)
-  - 10.16 [Implementation Language Vocabulary](#implementation-language-vocabulary)
-  - 10.17 [Incident Confidentiality Loss Enumeration](#incident-confidentiality-loss-enumeration)
-  - 10.18 [Incident Determination Enumeration](#incident-determination-enumeration)
-  - 10.19 [Incident Investigation Open Vocabulary](#incident-investigation-vocabulary)
-  - 10.20 [Indicator Type Vocabulary](#indicator-type-vocabulary)
-  - 10.21 [Industry Sector Vocabulary](#industry-sector-vocabulary)
-  - 10.22 [Information Type Vocabulary](#information-type-vocabulary)
-  - 10.23 [Infrastructure Type Vocabulary](#infrastructure-type-vocabulary)
-  - 10.24 [Integrity Alteration Enumeration](#integrity-alteration-enumeration)
-  - 10.25 [Malware Capabilities Vocabulary](#malware-capabilities-vocabulary)
-  - 10.26 [Malware Result Vocabulary](#malware-result-vocabulary)
-  - 10.27 [Malware Type Vocabulary](#malware-type-vocabulary)
-  - 10.28 [Network Socket Address Family Enumeration](#network-socket-address-family-enumeration)
-  - 10.29 [Network Socket Type Enumeration](#network-socket-type-enumeration)
-  - 10.30 [Opinion Enumeration](#opinion-enumeration)
-  - 10.31 [Pattern Type Vocabulary](#pattern-type-vocabulary)
-  - 10.32 [Physical Impact Enumeration](#physical-impact-enumeration)
-  - 10.33 [Processor Architecture Vocabulary](#processor-architecture-vocabulary)
-  - 10.34 [Recoverability Enumeration](#recoverability-enumeration)
-  - 10.35 [Region Vocabulary](#region-vocabulary)
-  - 10.36 [Report Type Vocabulary](#report-type-vocabulary)
-  - 10.37 [State Change Type Vocabulary](#state-change-type-vocabulary)
-  - 10.38 [Task Outcome Enumeration](#task-outcome-enumeration)
-  - 10.39 [Task Type Vocabulary](#task-type-vocabulary)
-  - 10.40 [Threat Actor Role Vocabulary](#threat-actor-role-vocabulary)
-  - 10.41 [Threat Actor Sophistication Vocabulary](#threat-actor-sophistication-vocabulary)
-  - 10.42 [Threat Actor Type Vocabulary](#threat-actor-type-vocabulary)
-  - 10.43 [Timestamp Fidelity Enumeration](#timestamp-fidelity-enumeration)
-  - 10.44 [Tool Type Vocabulary](#tool-type-vocabulary)
-  - 10.45 [Traceability Enumeration](#traceability-enumeration)
-  - 10.46 [Windows™ Integrity Level Enumeration](#windows-integrity-level-enumeration)
-  - 10.47 [Windows™ PE Binary Vocabulary](#windows-pe-binary-vocabulary)
-  - 10.48 [Windows™ Registry Datatype Enumeration](#windows-registry-datatype-enumeration)
-  - 10.49 [Windows™ Service Start Type Enumeration](#windows-service-start-type-enumeration)
-  - 10.50 [Windows™ Service Status Enumeration](#windows-service-status-enumeration)
-  - 10.51 [Windows™ Service Type Enumeration](#windows-service-type-enumeration)
+  - 10.13 [Grouping Analysis Status Vocabulary](#grouping-analysis-status-vocabulary)
+  - 10.14 [Grouping Context Vocabulary](#grouping-context-vocabulary)
+  - 10.15 [Grouping Type Vocabulary](#grouping-type-vocabulary)
+  - 10.16 [Hashing Algorithm Vocabulary](#hashing-algorithm-vocabulary)
+  - 10.17 [Identity Class Vocabulary](#identity-class-vocabulary)
+  - 10.18 [Implementation Language Vocabulary](#implementation-language-vocabulary)
+  - 10.19 [Incident Confidentiality Loss Enumeration](#incident-confidentiality-loss-enumeration)
+  - 10.20 [Incident Determination Enumeration](#incident-determination-enumeration)
+  - 10.21 [Incident Investigation Open Vocabulary](#incident-investigation-vocabulary)
+  - 10.22 [Indicator Type Vocabulary](#indicator-type-vocabulary)
+  - 10.23 [Industry Sector Vocabulary](#industry-sector-vocabulary)
+  - 10.24 [Information Type Vocabulary](#information-type-vocabulary)
+  - 10.25 [Infrastructure Type Vocabulary](#infrastructure-type-vocabulary)
+  - 10.26 [Integrity Alteration Enumeration](#integrity-alteration-enumeration)
+  - 10.27 [Malware Capabilities Vocabulary](#malware-capabilities-vocabulary)
+  - 10.28 [Malware Result Vocabulary](#malware-result-vocabulary)
+  - 10.29 [Malware Type Vocabulary](#malware-type-vocabulary)
+  - 10.30 [Network Socket Address Family Enumeration](#network-socket-address-family-enumeration)
+  - 10.31 [Network Socket Type Enumeration](#network-socket-type-enumeration)
+  - 10.32 [Opinion Enumeration](#opinion-enumeration)
+  - 10.33 [Pattern Type Vocabulary](#pattern-type-vocabulary)
+  - 10.34 [Physical Impact Enumeration](#physical-impact-enumeration)
+  - 10.35 [Processor Architecture Vocabulary](#processor-architecture-vocabulary)
+  - 10.36 [Recoverability Enumeration](#recoverability-enumeration)
+  - 10.37 [Region Vocabulary](#region-vocabulary)
+  - 10.38 [Report Type Vocabulary](#report-type-vocabulary)
+  - 10.39 [State Change Type Vocabulary](#state-change-type-vocabulary)
+  - 10.40 [Task Outcome Enumeration](#task-outcome-enumeration)
+  - 10.41 [Task Type Vocabulary](#task-type-vocabulary)
+  - 10.42 [Threat Actor Role Vocabulary](#threat-actor-role-vocabulary)
+  - 10.43 [Threat Actor Sophistication Vocabulary](#threat-actor-sophistication-vocabulary)
+  - 10.44 [Threat Actor Type Vocabulary](#threat-actor-type-vocabulary)
+  - 10.45 [Timestamp Fidelity Enumeration](#timestamp-fidelity-enumeration)
+  - 10.46 [Tool Type Vocabulary](#tool-type-vocabulary)
+  - 10.47 [Traceability Enumeration](#traceability-enumeration)
+  - 10.48 [Windows™ Integrity Level Enumeration](#windows-integrity-level-enumeration)
+  - 10.49 [Windows™ PE Binary Vocabulary](#windows-pe-binary-vocabulary)
+  - 10.50 [Windows™ Registry Datatype Enumeration](#windows-registry-datatype-enumeration)
+  - 10.51 [Windows™ Service Start Type Enumeration](#windows-service-start-type-enumeration)
+  - 10.52 [Windows™ Service Status Enumeration](#windows-service-status-enumeration)
+  - 10.53 [Windows™ Service Type Enumeration](#windows-service-type-enumeration)
 - 11. [Customizing STIX (Deprecated)](#customizing-stix)
   - 11.1 [Custom Properties (Deprecated)](#custom-properties)
     - 11.1.1 [Requirements (Deprecated)](#custom-properties-requirements)
@@ -2856,9 +2858,13 @@ To relate [events](#event) to an [incident](#incident) the **event_refs** proper
 
 **Type Name:** <span class="stixtype">grouping</span>
 
-A Grouping object explicitly asserts that the referenced STIX Objects have a shared context, unlike a STIX Bundle (which explicitly conveys no context). A Grouping object should not be confused with an intelligence product, which should be conveyed via a STIX Report.
+A Grouping object explicitly asserts that the referenced STIX Objects have a shared context. A STIX Bundle transports objects without asserting a shared context. A Grouping can reference SDOs, SCOs, SROs, and SMOs.
 
-A STIX Grouping object might represent a set of data that, in time, given sufficient analysis, would mature to convey an incident or threat report as a STIX Report object. For example, a Grouping could be used to characterize an ongoing investigation into a security event or incident. A Grouping object could also be used to assert that the referenced STIX Objects are related to an ongoing analysis process, such as when a threat analyst is collaborating with others in their trust community to examine a series of Campaigns and Indicators. The Grouping SDO contains a list of references to SDOs, SCOs, SROs, and SMOs, along with an explicit statement of the context shared by the content, a textual description, and the name of the grouping.
+A Grouping **MAY** represent a persistent unit of cyber threat intelligence, such as an ongoing investigation, malware analysis, threat actor analysis, vulnerability analysis, or another coherent collection of intelligence. The creator retains the Grouping's identifier as the context evolves and applies the [common versioning rules](#versioning) when its content changes.
+
+A Grouping does not itself assert the existence of an Incident, a published Report, or an operational Case. A Grouping **MAY** reference an Incident or Report when the corresponding object semantics apply. Creating such an object does not require changing the Grouping's type or identifier.
+
+The optional **grouping_types** property describes one or more shared contexts and supersedes the deprecated single-valued **context** property. The optional **analysis_status** property describes the state of the Grouping creator's analytical work. The common **external_references** property identifies external sources from which the Grouping was derived.
 
 ### 4.5.1 Properties <a id="grouping-properties"></a>
 
@@ -2885,7 +2891,7 @@ A STIX Grouping object might represent a set of data that, in time, given suffic
     <th><span class='stixtr'>Grouping Specific Properties</span></th>
   </tr>
   <tr>
-    <td><strong>name</strong>, <strong>description</strong>, <strong>context</strong>, <strong>object_refs</strong></td>
+    <td><strong>name</strong>, <strong>description</strong>, <strong>context</strong>, <strong>grouping_types</strong>, <strong>analysis_status</strong>, <strong>object_refs</strong></td>
   </tr>
 </table>
 
@@ -2911,16 +2917,48 @@ A STIX Grouping object might represent a set of data that, in time, given suffic
     <td>A description that provides more details and context about the Grouping, potentially including its purpose and its key characteristics.</td>
   </tr>
   <tr>
-    <td><strong>context</strong> (required)</td>
+    <td><strong>context</strong> (optional, deprecated)</td>
     <td><a class="stixtype" href="#open-vocabulary">open-vocab</a></td>
-    <td>A short descriptor of the particular context shared by the content referenced by the Grouping.<br /><br />The value for this property <strong>SHOULD</strong> come from the <a href="#grouping-context-vocabulary"><span class="stixvocab">grouping-context-ov</span></a> open vocabulary.</td>
+    <td>A single descriptor of the context shared by the referenced content. This property is superseded by <strong>grouping_types</strong>.<br /><br />The value <strong>SHOULD</strong> come from the <a href="#grouping-context-vocabulary"><span class="stixvocab">grouping-context-ov</span></a> open vocabulary.</td>
+  </tr>
+  <tr>
+    <td><strong>grouping_types</strong> (optional)</td>
+    <td><a class="stixtype" href="#list">list</a> of type <a class="stixtype" href="#open-vocabulary">open-vocab</a></td>
+    <td>One or more contexts shared by the referenced content. If present, this property <strong>MUST</strong> contain at least one value. Values <strong>SHOULD</strong> come from the <a href="#grouping-type-vocabulary"><span class="stixvocab">grouping-type-ov</span></a> open vocabulary.</td>
+  </tr>
+  <tr>
+    <td><strong>analysis_status</strong> (optional)</td>
+    <td><a class="stixtype" href="#open-vocabulary">open-vocab</a></td>
+    <td>The state of the analytical work represented by the Grouping, as assessed by its creator. The value <strong>SHOULD</strong> come from the <a href="#grouping-analysis-status-vocabulary"><span class="stixvocab">grouping-analysis-status-ov</span></a> open vocabulary.</td>
   </tr>
   <tr>
     <td><strong>object_refs</strong> (required)</td>
     <td><span style="white-space: nowrap"><span class="stixtype">list</span> of type <span class="stixtype">identifier</span></span></td>
-    <td>Specifies the STIX Objects that are referred to by this Grouping.</td>
+    <td>Specifies the STIX Objects that are referred to by this Grouping. The list <strong>MUST</strong> contain at least one reference.</td>
   </tr>
 </table>
+
+**Context and compatibility**
+
+A Grouping **MUST** include at least one of **context** or **grouping_types**. Producers **SHOULD** use **grouping_types** and **MAY** also supply **context** for consumers that only understand the deprecated property. If both are present, the **context** value **SHOULD** also appear in **grouping_types**. Consumers that understand **grouping_types** **SHOULD** use it and ignore **context** when both are present. A Grouping with only **context** remains conforming.
+
+When exchanging STIX 2.1 content, producers need an applicable extension or customization to convey **grouping_types** or **analysis_status**. A STIX 2.1 Grouping still requires **context**.
+
+If the analytical context is unknown, producers **SHOULD** use <span class="stixliteral">unspecified</span>. Producers **SHOULD NOT** repeat values in **grouping_types** or combine <span class="stixliteral">unspecified</span> with another value. Multiple values can describe different aspects of the same context, such as <span class="stixliteral">malware-analysis</span> and <span class="stixliteral">investigation</span>. Values do not prescribe a workflow state. Consumers **MUST NOT** infer that an Incident, Report, or Case exists solely from a **grouping_types** value.
+
+**Analysis status**
+
+The **analysis_status** property is independent of **grouping_types**, confidence, incident severity, publication state, and operational case status. When **analysis_status** is absent, consumers **MUST NOT** infer any status. When multiple producers publish Groupings about the same source, consumers **MUST NOT** apply one creator's status to another creator's Grouping or combine the statuses into a single status.
+
+The status values do not impose a sequence. The creator **MAY** reopen completed work by publishing a new version with the same **id** and **created** and a later **modified**. Consumers **MUST NOT** infer publication or incident resolution from <span class="stixliteral">completed</span>. A producer **MUST NOT** map an unknown source status to a defined value by guessing. A documented custom vocabulary value or source-specific extension can preserve its meaning.
+
+**Source provenance**
+
+Producers identify external sources from which a Grouping was derived through the common **external_references** property. Each source reference **SHOULD** include a stable **external_id**, when available. Producers **MUST NOT** use a local database row number as **external_id** when a stable identifier exists. A reference **MAY** use **url** to locate the source and **description** to distinguish a derivation source from a supporting citation. When identifiers are unique only within a source instance, the **source_name** and source location **SHOULD** distinguish the instance.
+
+A source reference does not replace **created_by_ref**. Derivation from another STIX Grouping **SHOULD** use a <span class="stixliteral">derived-from</span> Relationship. Consumers **MUST NOT** treat an external reference alone as proof of authenticity, trust, or authorization. A relay **SHOULD** preserve source references when redistributing the same Grouping. A reference URL neither grants access to the source nor changes the Grouping's markings.
+
+The **created** and **modified** properties describe the STIX object and its revisions. Producers **MUST NOT** substitute a source publication timestamp for either property merely to preserve that timestamp. A source-specific extension can preserve publication or reference-time information. The Report **published** property applies when Report semantics are appropriate.
 
 ### 4.5.2 Relationships <a id="grouping-relationships"></a>
 
@@ -2972,7 +3010,7 @@ Relationships are not restricted to those listed below. Relationships can be cre
 
 **Example**
 
-*A standalone Grouping; the consumer may or may not already have access to the referenced STIX Objects.*
+*A standalone Grouping using the deprecated **context** property for backward compatibility. Consumers can obtain the referenced STIX Objects separately.*
 
 ```JSON
 {
@@ -2993,6 +3031,127 @@ Relationships are not restricted to those listed below. Relationships can be cre
   ]
 }
 ```
+
+**MISP mapping guidance**
+
+A converter **SHOULD** create one Grouping for a MISP Event's shared analytical context and **SHOULD NOT** create an Incident or Report solely to carry container metadata. The converter **SHOULD NOT** use <span class="stixliteral">misp-event</span> as a **grouping_types** value because the source format does not describe the analytical context.
+
+| MISP element | STIX representation | Guidance |
+| --- | --- | --- |
+| `Event.uuid` | `external_references` entry with `source_name` `misp` and the UUID as `external_id`; optionally the UUID component of `grouping.id` | Preserve the source UUID in `external_references`. Reuse it in the STIX identifier only under the conditions below. |
+| `Event.info` | `name` | Human-readable summary. |
+| Additional narrative | `description` | When available. |
+| Analytical purpose | `grouping_types`, optionally also `context` | Choose from actual content or explicit classifications; use `unspecified` when unknown. Do not guess an incident or report from the source container format. |
+| `Event.analysis` | `analysis_status` | Map `0` to `initial`, `1` to `ongoing`, and `2` to `completed`; omit when no status is asserted. Preserve unknown states without guessing. |
+| `Event.timestamp` | `modified` | Convert the Unix timestamp to a STIX timestamp when it represents the corresponding revision. Respect STIX creation/modification ordering and versioning rules. |
+| `Event.Orgc` | `created_by_ref`, when its meaning matches | An Identity for the organization responsible for creating the represented STIX content; retain differing source provenance in an extension when necessary. |
+| Attributes, Objects, Galaxies, Sightings, and analyst data | Appropriate SDOs, SCOs, SROs, and SMOs in `object_refs` | Convert each item according to its semantics. |
+| `EventReport` | Report or Note in `object_refs` | Use Report only when intelligence-product semantics apply. |
+| `Event.Tag` | Appropriate labels, markings, or referenced objects | Tags can inform `grouping_types` only when their semantics match. |
+| `Event.RelatedEvent` | Another Grouping and a `related-to` Relationship | Preserve each context's own identity. |
+| `Event.extends_uuid` | A `derived-from` Relationship when semantically appropriate | Exact MISP extension semantics can be retained in a source-specific extension. |
+| `Event.distribution` and sharing restrictions | Appropriate STIX Data Markings | Use markings only where they express the actual policy; retain unsupported policy in an extension and enforce it separately. |
+| `Event.date`, `threat_level_id`, publication fields, `Event.Org`, and local synchronization metadata | Source-specific extension or separate future proposal | Preserve these fields through a documented source-specific extension when needed for round-tripping. |
+
+A converter **SHOULD** reuse a conforming Event UUID in the Grouping identifier only when **created_by_ref** represents the Event's creator organization (`Event.Orgc`). A converter using its own Identity as **created_by_ref** **MUST** generate its own Grouping identifier. Converters **MUST** generate a conforming STIX identifier when the source UUID cannot be used. In either case, preserve the Event UUID as the **external_id** of the <span class="stixliteral">misp</span> source reference. Reusing the UUID does not authorize different creators to publish versions of the same STIX object.
+
+MISP taxonomy tags and galaxy clusters can inform classification when their semantics match the analytical context. Preserve stable source identifiers in external references or a source-specific extension. For reverse conversion, the <span class="stixliteral">misp</span> reference identifies the source Event and **object_refs** identifies the Grouping's analytical boundary. Lossless round-tripping also requires mappings for source-specific metadata. A source Event without any corresponding STIX Objects cannot be represented by a Grouping with an empty **object_refs** list.
+
+**Example**
+
+*A Bundle containing a MISP-derived Grouping and its referenced objects. The Grouping supplies both **grouping_types** and the deprecated **context** for compatibility. Its **analysis_status** records ongoing work and its **external_references** entry identifies the source Event.*
+
+```JSON
+{
+  "type": "bundle",
+  "id": "bundle--6d77cc83-9313-4f4c-bd98-54f5977b1a57",
+  "objects": [
+    {
+      "type": "identity",
+      "spec_version": "2.2",
+      "id": "identity--55f6ea5e-2c60-40e5-964f-47a8950d210f",
+      "created": "2026-09-30T08:00:00.000Z",
+      "modified": "2026-09-30T08:00:00.000Z",
+      "name": "Example CSIRT",
+      "identity_class": "organization"
+    },
+    {
+      "type": "grouping",
+      "spec_version": "2.2",
+      "id": "grouping--8f70f1d1-2c88-4b3f-91f9-678098ab3f8f",
+      "created_by_ref": "identity--55f6ea5e-2c60-40e5-964f-47a8950d210f",
+      "created": "2026-09-30T08:00:00.000Z",
+      "modified": "2026-10-02T12:00:31.000Z",
+      "name": "Investigation of Foo ransomware infrastructure",
+      "description": "Collaborative analysis of infrastructure associated with Foo ransomware.",
+      "context": "malware-analysis",
+      "grouping_types": ["malware-analysis", "investigation"],
+      "analysis_status": "ongoing",
+      "external_references": [
+        {
+          "source_name": "misp",
+          "external_id": "8f70f1d1-2c88-4b3f-91f9-678098ab3f8f",
+          "url": "https://misp.example.invalid/events/view/8f70f1d1-2c88-4b3f-91f9-678098ab3f8f",
+          "description": "Source MISP Event from which this Grouping was derived."
+        }
+      ],
+      "object_refs": [
+        "indicator--52bfa2cb-3f6b-4ee8-9845-230e14729210",
+        "malware--0c7b5b88-8ff7-4a4d-aa9d-feb398cd0061",
+        "sighting--98fa81c2-a23d-4828-a8ed-d11e3c9ccf95",
+        "note--49b73241-7dc4-49c5-96db-a61ad33d70d8"
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.2",
+      "id": "indicator--52bfa2cb-3f6b-4ee8-9845-230e14729210",
+      "created": "2026-09-30T08:10:00.000Z",
+      "modified": "2026-09-30T08:10:00.000Z",
+      "name": "Infrastructure associated with Foo ransomware",
+      "pattern_type": "stix",
+      "pattern": "[domain-name:value = 'example.invalid']",
+      "valid_from": "2026-09-30T00:00:00.000Z"
+    },
+    {
+      "type": "malware",
+      "spec_version": "2.2",
+      "id": "malware--0c7b5b88-8ff7-4a4d-aa9d-feb398cd0061",
+      "created": "2026-09-30T08:15:00.000Z",
+      "modified": "2026-09-30T08:15:00.000Z",
+      "name": "Foo ransomware",
+      "is_family": true,
+      "malware_types": ["ransomware"]
+    },
+    {
+      "type": "sighting",
+      "spec_version": "2.2",
+      "id": "sighting--98fa81c2-a23d-4828-a8ed-d11e3c9ccf95",
+      "created": "2026-10-01T09:00:00.000Z",
+      "modified": "2026-10-01T09:00:00.000Z",
+      "sighting_of_ref": "indicator--52bfa2cb-3f6b-4ee8-9845-230e14729210",
+      "where_sighted_refs": ["identity--55f6ea5e-2c60-40e5-964f-47a8950d210f"],
+      "first_seen": "2026-10-01T08:00:00.000Z",
+      "last_seen": "2026-10-01T08:30:00.000Z",
+      "count": 1
+    },
+    {
+      "type": "note",
+      "spec_version": "2.2",
+      "id": "note--49b73241-7dc4-49c5-96db-a61ad33d70d8",
+      "created": "2026-10-02T10:00:00.000Z",
+      "modified": "2026-10-02T10:00:00.000Z",
+      "content": "Infrastructure is still active; additional indicators are being collected.",
+      "object_refs": [
+        "indicator--52bfa2cb-3f6b-4ee8-9845-230e14729210",
+        "malware--0c7b5b88-8ff7-4a4d-aa9d-feb398cd0061"
+      ]
+    }
+  ]
+}
+```
+
+As the investigation evolves, the creator can publish a new version of this Grouping with a later **modified** timestamp and additional **object_refs**. The creator can add an Incident or Report reference when one exists while retaining the Grouping's identifier and its reference to the source Event.
 
 ## 4.6 Identity <a id="identity"></a>
 
@@ -13783,14 +13942,45 @@ The Extensions Type enumeration is used in the Extension meta-object.
 </table>
 
 
-## 10.13 Grouping Context Vocabulary <a id="grouping-context-vocabulary"></a>
+## 10.13 Grouping Analysis Status Vocabulary <a id="grouping-analysis-status-vocabulary"></a>
+
+**Vocabulary Name:** <span class="stixtype">grouping-analysis-status-ov</span>
+
+The Grouping Analysis Status open vocabulary is used by the [Grouping](#grouping) **analysis_status** property. Producers may use custom values under the common [open vocabulary rules](#open-vocabulary).
+
+<table border="1" cellspacing="0" cellpadding="6" width="100%">
+  <tr>
+    <th colspan='2'><span class='stixtr'>Vocabulary Summary</span></th>
+  </tr>
+  <tr>
+    <td><span class="stixliteral">initial</span>, <span class="stixliteral">ongoing</span>, <span class="stixliteral">completed</span></td>
+  </tr>
+</table>
+
+<table border="1" cellspacing="0" cellpadding="6" width="100%">
+  <tr>
+    <th><span class='stixtr'>Vocabulary Value</span></th>
+    <th><span class='stixtr'>Description</span></th>
+  </tr>
+  <tr>
+    <td><span class="stixliteral">initial</span></td>
+    <td>The analytical work is in its initial state.</td>
+  </tr>
+  <tr>
+    <td><span class="stixliteral">ongoing</span></td>
+    <td>The analytical work is in progress.</td>
+  </tr>
+  <tr>
+    <td><span class="stixliteral">completed</span></td>
+    <td>The analytical work is considered complete at this revision.</td>
+  </tr>
+</table>
+
+## 10.14 Grouping Context Vocabulary <a id="grouping-context-vocabulary"></a>
 
 **Vocabulary Name:** <span class="stixtype">grouping-context-ov</span>
 
-The Grouping Context open vocabulary is currently used in the following object:
-- Grouping
-
-While the majority of this vocabulary is undefined (producers may use custom vocabulary entries), it has been added specifically to capture the <span class="stixliteral">suspicious-activity-event</span> value. That value indicates that the information contained in the Grouping relates to a suspicious event.
+The Grouping Context open vocabulary is used by the deprecated [Grouping](#grouping) **context** property. The [Grouping Type Vocabulary](#grouping-type-vocabulary) includes all of its defined values with the same meanings. Producers may use custom values under the common [open vocabulary rules](#open-vocabulary).
 
 <table border="1" cellspacing="0" cellpadding="6" width="100%">
   <tr>
@@ -13820,7 +14010,61 @@ While the majority of this vocabulary is undefined (producers may use custom voc
   </tr>
 </table>
 
-## 10.14 Hashing Algorithm Vocabulary <a id="hashing-algorithm-vocabulary"></a>
+## 10.15 Grouping Type Vocabulary <a id="grouping-type-vocabulary"></a>
+
+**Vocabulary Name:** <span class="stixtype">grouping-type-ov</span>
+
+The Grouping Type open vocabulary is used by the [Grouping](#grouping) **grouping_types** property. It includes all values from the [Grouping Context Vocabulary](#grouping-context-vocabulary). Producers may use custom values under the common [open vocabulary rules](#open-vocabulary).
+
+<table border="1" cellspacing="0" cellpadding="6" width="100%">
+  <tr>
+    <th colspan='2'><span class='stixtr'>Vocabulary Summary</span></th>
+  </tr>
+  <tr>
+    <td><span class="stixliteral">suspicious-activity</span>, <span class="stixliteral">malware-analysis</span>, <span class="stixliteral">unspecified</span>, <span class="stixliteral">investigation</span>, <span class="stixliteral">incident-analysis</span>, <span class="stixliteral">threat-actor-analysis</span>, <span class="stixliteral">vulnerability-analysis</span>, <span class="stixliteral">indicator-collection</span></td>
+  </tr>
+</table>
+
+<table border="1" cellspacing="0" cellpadding="6" width="100%">
+  <tr>
+    <th><span class='stixtr'>Vocabulary Value</span></th>
+    <th><span class='stixtr'>Description</span></th>
+  </tr>
+  <tr>
+    <td><span class="stixliteral">suspicious-activity</span></td>
+    <td>A set of STIX content related to a particular suspicious activity event.</td>
+  </tr>
+  <tr>
+    <td><span class="stixliteral">malware-analysis</span></td>
+    <td>A set of STIX content related to a particular malware instance or family.</td>
+  </tr>
+  <tr>
+    <td><span class="stixliteral">unspecified</span></td>
+    <td>A set of STIX content contextually related but without any precise characterization of the contextual relationship between the objects.</td>
+  </tr>
+  <tr>
+    <td><span class="stixliteral">investigation</span></td>
+    <td>Intelligence assembled around an analytical investigation; does not assert an operational Case or workflow state.</td>
+  </tr>
+  <tr>
+    <td><span class="stixliteral">incident-analysis</span></td>
+    <td>Intelligence assembled to analyze an actual or suspected incident; any explicit incident assertion belongs in an Incident object.</td>
+  </tr>
+  <tr>
+    <td><span class="stixliteral">threat-actor-analysis</span></td>
+    <td>Intelligence assembled to analyze a threat actor or intrusion set.</td>
+  </tr>
+  <tr>
+    <td><span class="stixliteral">vulnerability-analysis</span></td>
+    <td>Intelligence assembled to analyze a vulnerability or related exploitation activity.</td>
+  </tr>
+  <tr>
+    <td><span class="stixliteral">indicator-collection</span></td>
+    <td>Related indicators and supporting objects assembled for a shared analytical purpose.</td>
+  </tr>
+</table>
+
+## 10.16 Hashing Algorithm Vocabulary <a id="hashing-algorithm-vocabulary"></a>
 
 **Vocabulary Name:** <span class="stixtype">hash-algorithm-ov</span>
 
@@ -13884,7 +14128,7 @@ A vocabulary of hashing algorithms.
   </tr>
 </table>
 
-## 10.15 Identity Class Vocabulary <a id="identity-class-vocabulary"></a>
+## 10.17 Identity Class Vocabulary <a id="identity-class-vocabulary"></a>
 
 **Vocabulary Name:** <span class="stixtype">identity-class-ov</span>
 
@@ -13933,7 +14177,7 @@ This vocabulary describes the type of entity that the Identity represents: wheth
   </tr>
 </table>
 
-## 10.16 Implementation Language Vocabulary <a id="implementation-language-vocabulary"></a>
+## 10.18 Implementation Language Vocabulary <a id="implementation-language-vocabulary"></a>
 
 **Vocabulary Name:** <span class="stixtype">implementation-language-ov</span>
 
@@ -14046,7 +14290,7 @@ This is a non-exhaustive, open vocabulary that covers common programming languag
   </tr>
 </table>
 
-## 10.17 Incident Confidentiality Loss Enumeration <a id="incident-confidentiality-loss-enumeration"></a>
+## 10.19 Incident Confidentiality Loss Enumeration <a id="incident-confidentiality-loss-enumeration"></a>
 
 **Type Name:** incident-confidentiality-loss-enum
 
@@ -14082,7 +14326,7 @@ This is a non-exhaustive, open vocabulary that covers common programming languag
 </table>
 
 
-## 10.18 Incident Determination Enumeration <a id='incident-determination-enumeration'></a>
+## 10.20 Incident Determination Enumeration <a id='incident-determination-enumeration'></a>
 
 **Type Name:** <span class="stixtype">incident-determination-enum</span>
 
@@ -14114,7 +14358,7 @@ This is a non-exhaustive, open vocabulary that covers common programming languag
 </table>
 
 
-## 10.19 Incident Investigation Open Vocabulary <a id='incident-investigation-vocabulary'></a>
+## 10.21 Incident Investigation Open Vocabulary <a id='incident-investigation-vocabulary'></a>
 
 **Type Name:** <span class="stixtype">incident-investigation-ov</span>
 
@@ -14138,7 +14382,7 @@ This is a non-exhaustive, open vocabulary that covers common programming languag
 </table>
 
 
-## 10.20 Indicator Type Vocabulary <a id="indicator-type-vocabulary"></a>
+## 10.22 Indicator Type Vocabulary <a id="indicator-type-vocabulary"></a>
 
 **Vocabulary Name:** <span class="stixtype">indicator-type-ov</span>
 
@@ -14191,7 +14435,7 @@ Indicator type is an open vocabulary used to categorize Indicators. It is intend
   </tr>
 </table>
 
-## 10.21 Industry Sector Vocabulary <a id="industry-sector-vocabulary"></a><a id='industry-sector-ov'></a>
+## 10.23 Industry Sector Vocabulary <a id="industry-sector-vocabulary"></a><a id='industry-sector-ov'></a>
 
 **Vocabulary Name:** <span class="stixtype">industry-sector-ov</span>
 
@@ -14356,7 +14600,7 @@ Industry sector is an open vocabulary that describes industrial and commercial s
   </tr>
 </table>
 
-## 10.22 Information Type Vocabulary <a id='information-type-vocabulary'></a><a id='information-type-ov'></a>
+## 10.24 Information Type Vocabulary <a id='information-type-vocabulary'></a><a id='information-type-ov'></a>
 
 **Type Name:** <span class="stixtype">information-type-ov</span>
 
@@ -14412,7 +14656,7 @@ Industry sector is an open vocabulary that describes industrial and commercial s
 </table>
 
 
-## 10.23 Infrastructure Type Vocabulary <a id="infrastructure-type-vocabulary"></a>
+## 10.25 Infrastructure Type Vocabulary <a id="infrastructure-type-vocabulary"></a>
 
 **Vocabulary Name:** <span class="stixtype">infrastructure-type-ov</span>
 
@@ -14497,7 +14741,7 @@ A non-exhaustive enumeration of infrastructure types.
   </tr>
 </table>
 
-## 10.24 Integrity Alteration Enumeration <a id='integrity-alteration-enumeration'></a>
+## 10.26 Integrity Alteration Enumeration <a id='integrity-alteration-enumeration'></a>
 
 **Type Name:** integrity-alteration-enum
 
@@ -14541,7 +14785,7 @@ A non-exhaustive enumeration of infrastructure types.
 </table>
 
 
-## 10.25 Malware Capabilities Vocabulary <a id="malware-capabilities-vocabulary"></a>
+## 10.27 Malware Capabilities Vocabulary <a id="malware-capabilities-vocabulary"></a>
 
 **Vocabulary Name:** <span class="stixtype">malware-capabilities-ov</span>
 
@@ -14719,7 +14963,7 @@ This is an open vocabulary that covers common capabilities that may be exhibited
   </tr>
 </table>
 
-## 10.26 Malware Result Vocabulary <a id="malware-result-vocabulary"></a>
+## 10.28 Malware Result Vocabulary <a id="malware-result-vocabulary"></a>
 
 **Vocabulary Name:** <span class="stixtype">malware-result-ov</span>
 
@@ -14760,7 +15004,7 @@ This is a non-exhaustive, open vocabulary that captures common types of scanner 
   </tr>
 </table>
 
-## 10.27 Malware Type Vocabulary <a id="malware-type-vocabulary"></a>
+## 10.29 Malware Type Vocabulary <a id="malware-type-vocabulary"></a>
 
 **Vocabulary Name:** <span class="stixtype">malware-type-ov</span>
 
@@ -14873,7 +15117,7 @@ Malware type is an open vocabulary that represents different types and functions
   </tr>
 </table>
 
-## 10.28 Network Socket Address Family Enumeration <a id="network-socket-address-family-enumeration"></a>
+## 10.30 Network Socket Address Family Enumeration <a id="network-socket-address-family-enumeration"></a>
 
 **Enumeration Name:** <span class="stixtype">network-socket-address-family-enum</span>
 
@@ -14930,7 +15174,7 @@ An enumeration of network socket address family types.
   </tr>
 </table>
 
-## 10.29 Network Socket Type Enumeration <a id="network-socket-type-enumeration"></a>
+## 10.31 Network Socket Type Enumeration <a id="network-socket-type-enumeration"></a>
 
 **Enumeration Name:** <span class="stixtype">network-socket-type-enum</span>
 
@@ -14975,7 +15219,7 @@ An enumeration of network socket types.
   </tr>
 </table>
 
-## 10.30 Opinion Enumeration <a id="opinion-enumeration"></a>
+## 10.32 Opinion Enumeration <a id="opinion-enumeration"></a>
 
 **Enumeration Name:** <span class="stixtype">opinion-enum</span>
 
@@ -15020,7 +15264,7 @@ This enumeration captures a degree of agreement with the information in a STIX O
   </tr>
 </table>
 
-## 10.31 Pattern Type Vocabulary <a id="pattern-type-vocabulary"></a><a id='pattern-type-ov'></a>
+## 10.33 Pattern Type Vocabulary <a id="pattern-type-vocabulary"></a><a id='pattern-type-ov'></a>
 
 **Vocabulary Name:** <span class="stixtype">pattern-type-ov</span>
 
@@ -15069,7 +15313,7 @@ This is a non-exhaustive, open vocabulary that covers common pattern languages a
   </tr>
 </table>
 
-## 10.32 Physical Impact Enumeration <a id='physical-impact-enumeration'></a><a id='physical-impact-enum'></a>
+## 10.34 Physical Impact Enumeration <a id='physical-impact-enumeration'></a><a id='physical-impact-enum'></a>
 
 **Type Name:** <span class="stixtype">physical-impact-enum</span>
 
@@ -15101,7 +15345,7 @@ This is a non-exhaustive, open vocabulary that covers common pattern languages a
 </table>
 
 
-## 10.33 Processor Architecture Vocabulary <a id="processor-architecture-vocabulary"></a>
+## 10.35 Processor Architecture Vocabulary <a id="processor-architecture-vocabulary"></a>
 
 **Vocabulary Name:** <span class="stixtype">processor-architecture-ov</span>
 
@@ -15158,7 +15402,7 @@ This is a non-exhaustive, open vocabulary that covers common processor architect
   </tr>
 </table>
 
-## 10.34 Recoverability Enumeration <a id='recoverability-enumeration'></a><a id='recoverability-enum'></a>
+## 10.36 Recoverability Enumeration <a id='recoverability-enumeration'></a><a id='recoverability-enum'></a>
 
 **Type Name:** <span class="stixtype">recoverability-enum</span>
 
@@ -15190,7 +15434,7 @@ This is a non-exhaustive, open vocabulary that covers common processor architect
 </table>
 
 
-## 10.35 Region Vocabulary <a id="region-vocabulary"></a><a id='region-ov'></a>
+## 10.37 Region Vocabulary <a id="region-vocabulary"></a><a id='region-ov'></a>
 
 **Vocabulary Name:** <span class="stixtype">region-ov</span>
 
@@ -15331,7 +15575,7 @@ A list of world regions based on the United Nations geoscheme [UNSD M49].
   </tr>
 </table>
 
-## 10.36 Report Type Vocabulary <a id="report-type-vocabulary"></a>
+## 10.38 Report Type Vocabulary <a id="report-type-vocabulary"></a>
 
 **Vocabulary Name:** <span class="stixtype">report-type-ov</span>
 
@@ -15404,7 +15648,7 @@ Report type is an open vocabulary to describe the primary purpose or subject of 
   </tr>
 </table>
 
-## 10.37 State Change Type Vocabulary <a id='state-change-type-vocabulary'></a>
+## 10.39 State Change Type Vocabulary <a id='state-change-type-vocabulary'></a>
 
 **Type Name:** <span class="stixtype">state-change-type-ov</span>
 
@@ -15440,7 +15684,7 @@ Report type is an open vocabulary to describe the primary purpose or subject of 
 </table>
 
 
-## 10.38 Task Outcome Enumeration <a id='task-outcome-enumeration'></a>
+## 10.40 Task Outcome Enumeration <a id='task-outcome-enumeration'></a>
 
 **Type Name:** <span class="stixtype">task-outcome-enum</span>
 
@@ -15476,7 +15720,7 @@ Report type is an open vocabulary to describe the primary purpose or subject of 
 </table>
 
 
-## 10.39 Task Type Vocabulary <a id='task-type-vocabulary'></a><a id='task-type-ov'></a>
+## 10.41 Task Type Vocabulary <a id='task-type-vocabulary'></a><a id='task-type-ov'></a>
 
 **Type Name:** <span class="stixtype">task-type-ov</span>
 
@@ -15572,7 +15816,7 @@ Report type is an open vocabulary to describe the primary purpose or subject of 
 </table>
 
 
-## 10.40 Threat Actor Role Vocabulary <a id="threat-actor-role-vocabulary"></a>
+## 10.42 Threat Actor Role Vocabulary <a id="threat-actor-role-vocabulary"></a>
 
 **Vocabulary Name:** <span class="stixtype">threat-actor-role-ov</span>
 
@@ -15626,7 +15870,7 @@ Threat actor roles are not mutually exclusive. For example, an actor can be both
   </tr>
 </table>
 
-## 10.41 Threat Actor Sophistication Vocabulary <a id="threat-actor-sophistication-vocabulary"></a>
+## 10.43 Threat Actor Sophistication Vocabulary <a id="threat-actor-sophistication-vocabulary"></a>
 
 **Vocabulary Name:** <span class="stixtype">threat-actor-sophistication-ov</span>
 
@@ -15679,7 +15923,7 @@ Threat actor sophistication vocabulary captures the skill level of a threat acto
   </tr>
 </table>
 
-## 10.42 Threat Actor Type Vocabulary <a id="threat-actor-type-vocabulary"></a>
+## 10.44 Threat Actor Type Vocabulary <a id="threat-actor-type-vocabulary"></a>
 
 **Vocabulary Name:** <span class="stixtype">threat-actor-type-ov</span>
 
@@ -15756,7 +16000,7 @@ Threat actor type is an open vocabulary used to describe what type of threat act
   </tr>
 </table>
 
-## 10.43 Timestamp Fidelity Enumeration <a id='timestamp-fidelity-enumeration'></a>
+## 10.45 Timestamp Fidelity Enumeration <a id='timestamp-fidelity-enumeration'></a>
 
 **Type Name:** <span class="stixtype">timestamp-fidelity-enum</span>
 
@@ -15792,7 +16036,7 @@ Threat actor type is an open vocabulary used to describe what type of threat act
 </table>
 
 
-## 10.44 Tool Type Vocabulary <a id="tool-type-vocabulary"></a><a id='tool-type-ov'></a>
+## 10.46 Tool Type Vocabulary <a id="tool-type-vocabulary"></a><a id='tool-type-ov'></a>
 
 **Vocabulary Name:** <span class="stixtype">tool-type-ov</span>
 
@@ -15849,7 +16093,7 @@ Tool types describe the categories of tools that can be used to perform attacks.
   </tr>
 </table>
 
-## 10.45 Traceability Enumeration <a id='traceability-enumeration'></a>
+## 10.47 Traceability Enumeration <a id='traceability-enumeration'></a>
 
 **Type Name:** <span class="stixtype">traceability-enum</span>
 
@@ -15877,7 +16121,7 @@ Tool types describe the categories of tools that can be used to perform attacks.
 </table>
 
 
-## 10.46 Windows™ Integrity Level Enumeration <a id="windows-integrity-level-enumeration"></a>
+## 10.48 Windows™ Integrity Level Enumeration <a id="windows-integrity-level-enumeration"></a>
 
 **Enumeration Name:** <span class="stixtype">windows-integrity-level-enum</span>
 
@@ -15918,7 +16162,7 @@ Windows integrity levels are a security feature and represent the trustworthines
   </tr>
 </table>
 
-## 10.47 Windows™ PE Binary Vocabulary <a id="windows-pe-binary-vocabulary"></a>
+## 10.49 Windows™ PE Binary Vocabulary <a id="windows-pe-binary-vocabulary"></a>
 
 **Vocabulary Name:** <span class="stixtype">windows-pebinary-type-ov</span>
 
@@ -15955,7 +16199,7 @@ An open vocabulary of Windows PE binary types.
   </tr>
 </table>
 
-## 10.48 Windows™ Registry Datatype Enumeration <a id="windows-registry-datatype-enumeration"></a>
+## 10.50 Windows™ Registry Datatype Enumeration <a id="windows-registry-datatype-enumeration"></a>
 
 **Enumeration Name:** <span class="stixtype">windows-registry-datatype-enum</span>
 
@@ -16036,7 +16280,7 @@ An enumeration of Windows registry data types.
   </tr>
 </table>
 
-## 10.49 Windows™ Service Start Type Enumeration <a id="windows-service-start-type-enumeration"></a>
+## 10.51 Windows™ Service Start Type Enumeration <a id="windows-service-start-type-enumeration"></a>
 
 **Enumeration Name:** <span class="stixtype">windows-service-start-type-enum</span>
 
@@ -16081,7 +16325,7 @@ An enumeration of Windows service start types.
   </tr>
 </table>
 
-## 10.50 Windows™ Service Status Enumeration <a id="windows-service-status-enumeration"></a>
+## 10.52 Windows™ Service Status Enumeration <a id="windows-service-status-enumeration"></a>
 
 **Enumeration Name:** <span class="stixtype">windows-service-status-enum</span>
 
@@ -16134,7 +16378,7 @@ An enumeration of Windows service statuses.
   </tr>
 </table>
 
-## 10.51 Windows™ Service Type Enumeration <a id="windows-service-type-enumeration"></a>
+## 10.53 Windows™ Service Type Enumeration <a id="windows-service-type-enumeration"></a>
 
 **Enumeration Name:** <span class="stixtype">windows-service-type-enum</span>
 
