@@ -1,6 +1,6 @@
 ![OASIS Logo](https://docs.oasis-open.org/templates/OASISLogo-v3.0.png)
 
-<link rel="stylesheet" href="../css/stix.css" />
+<link rel="stylesheet" href="stix.css" />
 
 ---
 
