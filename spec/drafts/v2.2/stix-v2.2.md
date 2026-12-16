@@ -10743,12 +10743,12 @@ The Registry Key object represents the properties of a Windows registry key. As 
   <tr>
     <td><strong>key</strong> (optional)</td>
     <td><a class="stixtype" href="#string">string</a></td>
-    <td>Specifies the full registry key including the hive.</td>
+    <td>Specifies the full registry key including the hive.<br /><br />The value of the key, including the hive portion, <strong>SHOULD</strong> be case-preserved. The hive portion of the key <strong>MUST</strong> be fully expanded and not truncated; e.g., HKEY_LOCAL_MACHINE must be used instead of HKLM.</td>
   </tr>
   <tr>
     <td><strong>values</strong> (optional)</td>
     <td><span class="stixtype">list</span> of type <span style="white-space: nowrap"><span class="stixtype">windows-registry-value-type</span></span></td>
-    <td>Specifies the values found under the registry key.<br /><br />The value of the key, including the hive portion, <strong>SHOULD</strong> be case-preserved. The hive portion of the key <strong>MUST</strong> be fully expanded and not truncated; e.g., HKEY_LOCAL_MACHINE must be used instead of HKLM.</td>
+    <td>Specifies the values found under the registry key.</td>
   </tr>
   <tr>
     <td><strong>modified_time</strong> (optional)</td>
@@ -12467,7 +12467,7 @@ A Comparison Operator **MAY** be preceded by the modifier <span class="stixliter
   <tr>
     <td><em>a</em> <span class="stixliteral">IN</span> <em>(x,y,…​)</em></td>
     <td><em>a</em> <strong>MUST</strong> be an Object Path and <strong>MUST</strong> evaluate to one of the values enumerated in the set of x,y,…​ (transitive). The set values in <em>b</em> <strong>MUST</strong> be constants of homogeneous data type and <strong>MUST</strong> be valid data types for the Object Property specified by <em>a</em>. The return value is true if <em>a</em> is equal to one of the values in the list. If <em>a</em> is not equal to any of the items in the list, then the Comparison Expression evaluates to false.</td>
-    <td><pre><code>process:name IN ('proccy', 'proximus', 'badproc')</code></pre></td>
+    <td><pre><code>process:image_ref.name IN ('proccy', 'proximus', 'badproc')</code></pre></td>
   </tr>
   <tr>
     <td><em>a</em> <span class="stixliteral">LIKE</span> <em>b</em></td>
@@ -12741,7 +12741,7 @@ AND [file:hashes.'SHA-256' = 'aec070645fe53ee3b3763059376134f058cc337247c978add1
 *Matching on a File with a set of properties*
 
 ```
-[(file:name = 'pdf.exe' OR file:size = 371712) AND file:created = t'2014-01-13T07:03:17Z']
+[(file:name = 'pdf.exe' OR file:size = 371712) AND file:ctime = t'2014-01-13T07:03:17Z']
 ```
 \
 *Matching on an Email Message with specific Sender and Subject*
