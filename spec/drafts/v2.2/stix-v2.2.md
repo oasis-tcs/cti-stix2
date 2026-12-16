@@ -12060,7 +12060,7 @@ The terms defined below are used throughout this document.
   <tr>
     <td><span style="white-space: nowrap;">Comparison Expression</span></td>
     <td>Comparison Expressions are the basic components of Observation Expressions. They consist of an Object Path and a constant joined by a Comparison Operator (listed in <a href="#comparison-operators">section 9.6.1</a>, Comparison Operators).</td>
-    <td><code>user-account:value = 'Peter'</code></td>
+    <td><code>user-account:account_login = 'Peter'</code></td>
   </tr>
   <tr>
     <td><span style="white-space: nowrap;">Comparison Operator</span></td>
@@ -12083,7 +12083,7 @@ The terms defined below are used throughout this document.
     <td><span style="white-space: nowrap;">Boolean Operator</span></td>
     <td>Boolean Operators are used to combine Comparison Expressions within an Observation Expression.</td>
     <td>
-      <code>user-account:value = 'Peter' OR user-account:value = 'Mary'</code>
+      <code>user-account:account_login = 'Peter' OR user-account:account_login = 'Mary'</code>
     </td>
   </tr>
   <tr>
@@ -12607,7 +12607,7 @@ Where <property_name> **MUST** be the name of an Object property of type <span c
 
 **Examples**
 ```
-file:hashes.ssdeep
+file:hashes.SSDEEP
 
 file:extensions.'raster-image-ext'.image_height
 ```
