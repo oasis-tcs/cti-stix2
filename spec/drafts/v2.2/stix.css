@@ -1,0 +1,37 @@
+/* STIX-specific classes used in the STIX 2.2 specification text.
+   Taken from spec/drafts/css/stix.css (the "Custom styles for STIX" block);
+   the Asciidoctor base styles are left out so they do not override the OASIS
+   publication stylesheet. */
+.stixtype{font-family:Consolas;color:#C7254E;background:#F8F2F4;text-decoration:none}
+a.stixtype{font-family:Consolas;color:#C7254E;background:#F8F2F4;text-decoration:none}
+.stixliteral{font-family:Consolas;color:#094B88; background:#D9E3FB}
+.stixrelationship{font-family:Consolas;color:#094B88;background:#D9E3FB}
+.stixtitle{margin-top:0in;
+	margin-right:0in;
+	margin-bottom:12.0pt;
+	margin-left:0in;
+	line-height:115%;
+	page-break-after:avoid;
+	font-size:18.0pt;
+	font-family:"Arial",sans-serif;
+	color:#446CAA;
+	font-weight:bold;}
+.stixsubtitle{margin-top:0in;
+		margin-right:0in;
+		margin-bottom:12.0pt;
+		margin-left:0in;
+		line-height:115%;
+		page-break-after:avoid;
+		font-size:14.0pt;
+		font-family:"Arial",sans-serif;
+		color:#446CAA;
+		font-weight:bold;}
+.stixvocab{font-family:Consolas;color:#C7254E;background:#F9F2F4;}
+.stixalt{font-family:Consolas;color:black;background:#EFEFEF}
+.stixtr{color:#FFFFFF}
+/*.stixreq{color:#F4CCCC}*/
+.stixreq{color:#bf0000}
+/*.stixopt{color:#FFF2CC}*/
+.stixopt{color:#446CAA}
+/*.stixna{color:#D9D9D9}*/
+.stixna{color:#909090}
