@@ -8998,7 +8998,7 @@ The IPv4 Address object represents one or more IPv4 addresses expressed using CI
   <tr>
     <td><strong>value</strong> (required)</td>
     <td><a class="stixtype" href="#string">string</a></td>
-    <td> Specifies the values of one or more IPv4 addresses expressed using CIDR notation.<br /><br />If a given IPv4 Address object represents a single IPv4 address, the CIDR /32 suffix <strong>MAY</strong> be omitted. To support consistent matching in STIX Patterns, the /32 suffix <strong>SHOULD</strong> be omitted for a single address.<br /><br />Each octet <strong>SHOULD</strong> be represented in decimal without leading zeros. For a CIDR block, all bits outside the prefix <strong>SHOULD</strong> be zero.<br /><br />Example:<br /><blockquote><p>10.2.4.5/24</p></blockquote></td>
+    <td> Specifies the values of one or more IPv4 addresses expressed using CIDR notation.<br /><br />If a given IPv4 Address object represents a single IPv4 address, the CIDR /32 suffix <strong>MAY</strong> be omitted. To support consistent matching in STIX Patterns, the /32 suffix <strong>SHOULD</strong> be omitted for a single address.<br /><br />Each octet <strong>SHOULD</strong> be represented in decimal without leading zeros. For a CIDR block, all bits outside the prefix <strong>SHOULD</strong> be zero.<br /><br />Example:<br /><blockquote><p>10.2.4.0/24</p></blockquote></td>
   </tr>
   <tr>
     <td><strong>resolves_to_refs</strong> (optional)</td>
@@ -10746,7 +10746,7 @@ The Registry Key object represents the properties of a Windows registry key. As 
   <tr>
     <td><strong>key</strong> (optional)</td>
     <td><a class="stixtype" href="#string">string</a></td>
-    <td>Specifies the full registry key including the hive.<br><br>The hive <strong>SHOULD</strong> be specified by its full name in uppercase (e.g., <span class="stixliteral">HKEY_LOCAL_MACHINE</span>), not by an abbreviation (e.g., <span class="stixliteral">HKLM</span>). The remainder of the key <strong>SHOULD</strong> be preserved as observed.</td>
+    <td>Specifies the full registry key including the hive.</td>
   </tr>
   <tr>
     <td><strong>values</strong> (optional)</td>
@@ -12551,7 +12551,7 @@ and
 
 Because string comparison is a code point comparison (see [section 9.6.2](#string-comparison)), two representations of the same value that differ in case or notation do not match. For example, <span class="stixliteral">[ipv4-addr:value = '198.51.100.1/32']</span> does not match an IPv4 Address object with the value <span class="stixliteral">198.51.100.1</span>, and <span class="stixliteral">[file:hashes.MD5 = '3773A88F65A5E780C8DFF9CDC3A056F3']</span> does not match a File object with the MD5 hash <span class="stixliteral">3773a88f65a5e780c8dff9cdc3a056f3</span>. An Indicator whose pattern uses a different representation than the Cyber-observable data it is evaluated against therefore fails to detect that data, without any error.
 
-To avoid this, the following rules apply:
+To avoid this, the following rules apply. Converting a value to the canonical representation defined in section 6 is not Unicode normalization as referred to in [section 9.6.2](#string-comparison).
 
 - Pattern producers **SHOULD** express string constants in the canonical representation recommended for the referenced property in [section 6](#stix-cyber-observable-objects). This applies in particular to:
   - hash values in <span class="stixtype">hashes</span> properties ([section 2.8](#hashes));
@@ -12559,7 +12559,7 @@ To avoid this, the following rules apply:
   - <span class="stixtype">email-addr</span> **value** ([section 6.5](#email-address-object));
   - <span class="stixtype">ipv4-addr</span> **value** ([section 6.8](#ipv4-address-object)) and <span class="stixtype">ipv6-addr</span> **value** ([section 6.9](#ipv6-address-object));
   - <span class="stixtype">url</span> **value** ([section 6.15](#url-object));
-  - <span class="stixtype">windows-registry-key</span> **key** ([section 6.17](#windows-registry-key-object)).
+  - <span class="stixtype">windows-registry-key</span> **key** ([section 6.17](#windows-registry-key-object)), for which the hive is always fully expanded (e.g., <span class="stixliteral">HKEY_LOCAL_MACHINE</span>, not <span class="stixliteral">HKLM</span>).
 - These recommendations apply regardless of how the property is reached in the Object Path, including through an Object Reference (see [section 9.7.4](#object-reference-properties)), e.g., <span class="stixliteral">network-traffic:dst_ref.value</span>. Because an Object Reference may refer to Objects of different types, pattern producers **SHOULD** also constrain the type of the referenced Object (e.g., <span class="stixliteral">network-traffic:dst_ref.type = 'ipv4-addr'</span>), so that the applicable canonical representation is unambiguous.
 - Pattern producers **SHOULD** specify keys of <span class="stixtype">hashes</span> properties exactly as defined in the [<span class="stixvocab">hash-algorithm-ov</span>](#hashing-algorithm-vocabulary) open vocabulary (e.g., <span class="stixliteral">file:hashes.'SHA-256'</span>, not <span class="stixliteral">file:hashes.sha256</span>).
 - Pattern consumers **SHOULD** match keys of <span class="stixtype">hashes</span> properties that are defined in the [<span class="stixvocab">hash-algorithm-ov</span>](#hashing-algorithm-vocabulary) open vocabulary without regard to case, both in the Object Path and in the Cyber-observable data (e.g., <span class="stixliteral">file:hashes.ssdeep</span> matches a File object with the key <span class="stixliteral">SSDEEP</span>, and <span class="stixliteral">file:hashes.'sha-256'</span> matches the key <span class="stixliteral">SHA-256</span>).
