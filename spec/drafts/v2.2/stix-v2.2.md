@@ -1072,7 +1072,7 @@ Dictionary keys **MUST** be unique in each <span class="stixtype">hashes</span> 
 
 To enhance compatibility, the SHA-256 hash **SHOULD** be used whenever possible.
 
-For the hashing algorithms <span class="stixliteral">MD5</span>, <span class="stixliteral">SHA-1</span>, <span class="stixliteral">SHA-256</span>, <span class="stixliteral">SHA-512</span>, <span class="stixliteral">SHA3-256</span> and <span class="stixliteral">SHA3-512</span>, the value **SHOULD** be represented as hexadecimal characters using the digits '0' through '9' and the lowercase letters 'a' through 'f'. This canonical representation allows hash values to be compared in STIX Patterns (see [section 9.6.5](#canonical-representation-of-constants)).
+For the hashing algorithms <span class="stixliteral">MD5</span>, <span class="stixliteral">SHA-1</span>, <span class="stixliteral">SHA-256</span>, <span class="stixliteral">SHA-512</span>, <span class="stixliteral">SHA3-256</span> and <span class="stixliteral">SHA3-512</span>, the value **SHOULD** be represented as hexadecimal characters using the digits '0' through '9' and the lowercase letters 'a' through 'f'. This canonical representation allows hash values to be compared in STIX Patterns (see [section 9.6.5](#canonical-representation-of-constants)). For other hashing algorithms (e.g., <span class="stixliteral">SSDEEP</span> and <span class="stixliteral">TLSH</span>), the value **SHOULD** be represented exactly as produced by the reference implementation of the algorithm and **SHOULD NOT** be converted to another case, since case may be significant in these values.
 
 **Example**
 
@@ -12560,10 +12560,12 @@ To avoid this, the following rules apply:
   - <span class="stixtype">ipv4-addr</span> **value** ([section 6.8](#ipv4-address-object)) and <span class="stixtype">ipv6-addr</span> **value** ([section 6.9](#ipv6-address-object));
   - <span class="stixtype">url</span> **value** ([section 6.15](#url-object));
   - <span class="stixtype">windows-registry-key</span> **key** ([section 6.17](#windows-registry-key-object)).
+- These recommendations apply regardless of how the property is reached in the Object Path, including through an Object Reference (see [section 9.7.4](#object-reference-properties)), e.g., <span class="stixliteral">network-traffic:dst_ref.value</span>. Because an Object Reference may refer to Objects of different types, pattern producers **SHOULD** also constrain the type of the referenced Object (e.g., <span class="stixliteral">network-traffic:dst_ref.type = 'ipv4-addr'</span>), so that the applicable canonical representation is unambiguous.
 - Pattern producers **SHOULD** specify keys of <span class="stixtype">hashes</span> properties exactly as defined in the [<span class="stixvocab">hash-algorithm-ov</span>](#hashing-algorithm-vocabulary) open vocabulary (e.g., <span class="stixliteral">file:hashes.'SHA-256'</span>, not <span class="stixliteral">file:hashes.sha256</span>).
 - Before evaluating the <span class="stixliteral">=</span>, <span class="stixliteral">!=</span> and <span class="stixliteral">IN</span> operators against the properties listed above, pattern consumers **SHOULD** convert both the Cyber-observable value and the constant to the canonical representation for that property.
 - To match a single IPv4 or IPv6 address independent of notation, pattern producers **MAY** use the <span class="stixliteral">ISSUBSET</span> operator (see [section 9.6.1](#comparison-operators)), which compares the addresses rather than their string representations.
-- For properties whose values are case-insensitive by nature but for which no canonical case is defined (e.g., the remainder of a Windows registry key), pattern producers **MAY** use the <span class="stixliteral">MATCHES</span> operator with a case-insensitive regular expression.
+- For properties whose values are case-insensitive by nature but for which no canonical case is defined, pattern producers **MAY** use the <span class="stixliteral">MATCHES</span> operator with a case-insensitive regular expression. Examples are the remainder of a Windows registry key, <span class="stixliteral">file:name</span> and <span class="stixliteral">directory:path</span> on case-insensitive file systems, and <span class="stixliteral">user-account:account_login</span> for Windows accounts.
+- For properties for which no format is defined (e.g., <span class="stixliteral">process:command_line</span>, <span class="stixliteral">software:name</span>, <span class="stixliteral">email-message:subject</span>), values **SHOULD** be expressed exactly as observed. Where quoting, whitespace or other details of the observed value may vary, pattern producers **SHOULD** use <span class="stixliteral">LIKE</span> or <span class="stixliteral">MATCHES</span> instead of <span class="stixliteral">=</span>. For Software objects, pattern producers **SHOULD** compare the <strong>cpe</strong> or <strong>swid</strong> property instead of <strong>name</strong> where it is available.
 
 **Examples**
 
@@ -12571,6 +12573,10 @@ To avoid this, the following rules apply:
 [file:hashes.'SHA-256' = 'ef537f25c895bfa782526529a9b63d97aa631564d5d789c2b765448c8635fb6c']
 
 [ipv4-addr:value = '198.51.100.1' OR ipv6-addr:value = '2001:db8:dead:beef:dead:beef:dead:1']
+
+[network-traffic:dst_ref.type = 'ipv4-addr' AND network-traffic:dst_ref.value = '203.0.113.33']
+
+[file:name MATCHES '(?i)^invoice\\.exe$']
 
 [windows-registry-key:key MATCHES '(?i)^HKEY_CURRENT_USER\\\\Software\\\\CryptoLocker\\\\Files$']
 ```
