@@ -361,6 +361,7 @@ The name "OASIS" is a trademark of [OASIS](https://www.oasis-open.org/), the own
     - 9.6.2 [String Comparison](#string-comparison)
     - 9.6.3 [Binary Type Comparison](#binary-type-comparison)
     - 9.6.4 [Native Format Comparison](#native-format-comparison)
+    - 9.6.5 [Canonical Representation of Constants](#canonical-representation-of-constants)
   - 9.7 [Object Path Syntax](#object-path-syntax)
     - 9.7.1 [Basic Object Properties](#basic-object-properties)
     - 9.7.2 [List Object Properties](#list-object-properties)
@@ -1070,6 +1071,8 @@ algorithm **MUST** be specified as a key in the dictionary and **MUST** identify
 Dictionary keys **MUST** be unique in each <span class="stixtype">hashes</span> property, **MUST** be in ASCII, and are limited to the characters a-z (lowercase ASCII), A-Z (uppercase ASCII), numerals 0-9, hyphen (-), and underscore (\_). Dictionary keys **MUST** have a minimum length of 3 ASCII characters and **MUST** be no longer than 250 ASCII characters in length. The value **MUST** be a <span class="stixtype">string</span> in the appropriate format defined by the hash type indicated in the dictionary key.
 
 To enhance compatibility, the SHA-256 hash **SHOULD** be used whenever possible.
+
+For the hashing algorithms <span class="stixliteral">MD5</span>, <span class="stixliteral">SHA-1</span>, <span class="stixliteral">SHA-256</span>, <span class="stixliteral">SHA-512</span>, <span class="stixliteral">SHA3-256</span> and <span class="stixliteral">SHA3-512</span>, the value **SHOULD** be represented as hexadecimal characters using the digits '0' through '9' and the lowercase letters 'a' through 'f'. This canonical representation allows hash values to be compared in STIX Patterns (see [section 9.6.5](#canonical-representation-of-constants)).
 
 **Example**
 
@@ -7570,7 +7573,7 @@ The Domain Name object represents the properties of a network domain name.
   <tr>
     <td><strong>value</strong> (required)</td>
     <td><a class="stixtype" href="#string">string</a></td>
-    <td>Specifies the value of the domain name. The value of this property <strong>MUST</strong> conform to [<a href="#rfc1034">RFC1034</a>], and each domain and sub-domain contained within the domain name <strong>MUST</strong> conform to [<a href="#rfc5890">RFC5890</a>].</td>
+    <td>Specifies the value of the domain name. The value of this property <strong>MUST</strong> conform to [<a href="#rfc1034">RFC1034</a>], and each domain and sub-domain contained within the domain name <strong>MUST</strong> conform to [<a href="#rfc5890">RFC5890</a>].<br><br>The value of this property <strong>SHOULD</strong> be in lowercase and <strong>SHOULD NOT</strong> include a trailing full stop ('.' U+002E) denoting the DNS root.</td>
   </tr>
   <tr>
     <td><strong>resolves_to_refs</strong> (optional)</td>
@@ -7675,7 +7678,7 @@ The Email Address object represents a single email address. To allow for use cas
   <tr>
     <td><strong>value</strong> (optional)</td>
     <td><span class="stixtype">string</span></td>
-    <td>Specifies the value of the email address. This <strong>MUST NOT</strong> include the display name.<br><br>This property corresponds to the addr-spec construction in section 3.4 of [<a href="#rfc5322">RFC5322</a>], for example, <span class="stixliteral">jane.smith@example.com</span>.<br><br>If the <strong>display_name</strong> property is not present, this property <strong>MUST</strong> be present.</td>
+    <td>Specifies the value of the email address. This <strong>MUST NOT</strong> include the display name.<br><br>This property corresponds to the addr-spec construction in section 3.4 of [<a href="#rfc5322">RFC5322</a>], for example, <span class="stixliteral">jane.smith@example.com</span>.<br><br>The domain part of the address <strong>SHOULD</strong> be in lowercase. The local part <strong>SHOULD</strong> be preserved as observed, since it may be case-sensitive (see section 2.4 of [<a href="#rfc5321">RFC5321</a>]).<br><br>If the <strong>display_name</strong> property is not present, this property <strong>MUST</strong> be present.</td>
   </tr>
   <tr>
     <td><strong>display_name</strong> (optional)</td>
@@ -8995,7 +8998,7 @@ The IPv4 Address object represents one or more IPv4 addresses expressed using CI
   <tr>
     <td><strong>value</strong> (required)</td>
     <td><a class="stixtype" href="#string">string</a></td>
-    <td> Specifies the values of one or more IPv4 addresses expressed using CIDR notation.<br /><br />If a given IPv4 Address object represents a single IPv4 address, the CIDR /32 suffix <strong>MAY</strong> be omitted.<br /><br />Example:<br /><blockquote><p>10.2.4.5/24</p></blockquote></td>
+    <td> Specifies the values of one or more IPv4 addresses expressed using CIDR notation.<br /><br />If a given IPv4 Address object represents a single IPv4 address, the CIDR /32 suffix <strong>MAY</strong> be omitted. To support consistent matching in STIX Patterns, the /32 suffix <strong>SHOULD</strong> be omitted for a single address.<br /><br />Each octet <strong>SHOULD</strong> be represented in decimal without leading zeros. For a CIDR block, all bits outside the prefix <strong>SHOULD</strong> be zero.<br /><br />Example:<br /><blockquote><p>10.2.4.5/24</p></blockquote></td>
   </tr>
   <tr>
     <td><strong>resolves_to_refs</strong> (optional)</td>
@@ -9113,7 +9116,7 @@ The IPv6 Address object represents one or more IPv6 addresses expressed using CI
   <tr>
     <td><strong>value</strong> (required)</td>
     <td><a class="stixtype" href="#string">string</a></td>
-    <td> Specifies the values of one or more IPv6 addresses expressed using CIDR notation.<br /><br />If a given IPv6 Address object represents a single IPv6 address, the CIDR /128 suffix <strong>MAY</strong> be omitted.</td>
+    <td> Specifies the values of one or more IPv6 addresses expressed using CIDR notation.<br /><br />If a given IPv6 Address object represents a single IPv6 address, the CIDR /128 suffix <strong>MAY</strong> be omitted. To support consistent matching in STIX Patterns, the /128 suffix <strong>SHOULD</strong> be omitted for a single address.<br /><br />The address <strong>SHOULD</strong> be represented in the canonical text format defined in section 4 of [<a href="#rfc5952">RFC5952</a>]. For a CIDR block, all bits outside the prefix <strong>SHOULD</strong> be zero.</td>
   </tr>
   <tr>
     <td><strong>resolves_to_refs</strong> (optional)</td>
@@ -9160,8 +9163,8 @@ These are the relationships explicitly defined between the IPv6 Address object a
 {
   "type": "ipv6-addr",
   "spec_version": "2.2",
-  "id": "ipv6-addr--85a85a8c-ee99-5722-946d-3c3a3270fc6f",
-  "value": "2001:0db8:85a3:0000:0000:8a2e:0370:7334"
+  "id": "ipv6-addr--f5344921-72d2-5619-945d-8757bca4b7cd",
+  "value": "2001:db8:85a3::8a2e:370:7334"
 }
 ```
 \
@@ -9171,8 +9174,8 @@ These are the relationships explicitly defined between the IPv6 Address object a
 {
   "type": "ipv6-addr",
   "spec_version": "2.2",
-  "id": "ipv6-addr--084d3b4c-7785-568a-a569-0c61c95754ab",
-  "value": "2001:0db8::/96"
+  "id": "ipv6-addr--fd94b5a6-b245-5686-8ec7-12576512d73a",
+  "value": "2001:db8::/96"
 }
 ```
 
@@ -10439,7 +10442,7 @@ The URL object represents the properties of a uniform resource locator (URL).
   <tr>
     <td><strong>value</strong> (required)</td>
     <td><a class="stixtype" href="#string">string</a></td>
-    <td>Specifies the value of the URL. The value of this property <strong>MUST</strong> conform to [<a href="#rfc3986">RFC3986</a>], more specifically section 1.1.3 with reference to the definition for "Uniform Resource Locator".</td>
+    <td>Specifies the value of the URL. The value of this property <strong>MUST</strong> conform to [<a href="#rfc3986">RFC3986</a>], more specifically section 1.1.3 with reference to the definition for "Uniform Resource Locator".<br><br>The value <strong>SHOULD</strong> be normalized as described in sections 6.2.2.1 (case normalization) and 6.2.2.2 (percent-encoding normalization) of [<a href="#rfc3986">RFC3986</a>]: the scheme and host are in lowercase, hexadecimal digits in percent-encodings are in uppercase, and unreserved characters are not percent-encoded.</td>
   </tr>
 </table>
 
@@ -10743,7 +10746,7 @@ The Registry Key object represents the properties of a Windows registry key. As 
   <tr>
     <td><strong>key</strong> (optional)</td>
     <td><a class="stixtype" href="#string">string</a></td>
-    <td>Specifies the full registry key including the hive.</td>
+    <td>Specifies the full registry key including the hive.<br><br>The hive <strong>SHOULD</strong> be specified by its full name in uppercase (e.g., <span class="stixliteral">HKEY_LOCAL_MACHINE</span>), not by an abbreviation (e.g., <span class="stixliteral">HKLM</span>). The remainder of the key <strong>SHOULD</strong> be preserved as observed.</td>
   </tr>
   <tr>
     <td><strong>values</strong> (optional)</td>
@@ -12190,26 +12193,26 @@ Each constant defined in Patterning has a limited set of STIX Data types that th
 STIX Patterns are composed of multiple building blocks, ranging from simple key-value comparisons to more complex, context-sensitive expressions. The most fundamental building block is the Comparison Expression, which is a comparison between a single property of a SCO and a given constant using a Comparison Operator. As a simple example, one might use the following Comparison Expression (contained within an Observation Expression) to match against an IPv4 address:
 
 ```
-[ipv4-addr:value = '198.51.100.1/32']
+[ipv4-addr:value = '198.51.100.1']
 ```
 \
 Moving up a level of complexity, the next building block of a STIX Pattern is the Observation Expression, which consists of one or more Comparison Expressions joined by Boolean Operators and bounded by square brackets. An Observation Expression refines which set of cyber observable data (i.e., as part of an Observation) will match the pattern, by selecting the set that has the SCOs specified by the Comparison Expressions. An Observation Expression consisting of a single Comparison Expression is the most basic valid STIX Pattern. Building upon the previous example, one might construct an Observation Expression to match against multiple IPv4 addresses and an IPv6 address:
 
 ```
-[ipv4-addr:value = '198.51.100.1/32' OR ipv4-addr:value = '203.0.113.33/32' OR ipv6-addr:value = '2001:0db8:dead:beef:dead:beef:dead:0001/128']
+[ipv4-addr:value = '198.51.100.1' OR ipv4-addr:value = '203.0.113.33' OR ipv6-addr:value = '2001:db8:dead:beef:dead:beef:dead:1']
 
 ```
 \
 Observation Expressions may be followed by one or more Qualifiers, which allow for the expression of further restrictions on the set of data matching the pattern. Continuing with the above example, one might use a Qualifier to state that the IP addresses must be observed several times in repetition:
 
 ```
-[ipv4-addr:value = '198.51.100.1/32' OR ipv4-addr:value = '203.0.113.33/32' OR ipv6-addr:value = '2001:0db8:dead:beef:dead:beef:dead:0001/128'] REPEATS 5 TIMES
+[ipv4-addr:value = '198.51.100.1' OR ipv4-addr:value = '203.0.113.33' OR ipv6-addr:value = '2001:db8:dead:beef:dead:beef:dead:1'] REPEATS 5 TIMES
 ```
 \
 The final, highest level building block of STIX Patterning combines two or more Object Expressions via Observation Operators, yielding a STIX Pattern capable of matching across multiple STIX Observed Data SDOs. Building further upon our previous example, one might use an Observation Operator to specify that an observation of a particular domain name must follow the observation of the IP addresses (note the use of parentheses to encapsulate the two Observation Expressions), along with a different Qualifier to state that both the IP address and domain name must be observed within a specific time window:
 
 ```
-([ipv4-addr:value = '198.51.100.1/32' OR ipv4-addr:value = '203.0.113.33/32' OR ipv6-addr:value = '2001:0db8:dead:beef:dead:beef:dead:0001/128'] FOLLOWEDBY [domain-name:value = 'example.com']) WITHIN 600 SECONDS
+([ipv4-addr:value = '198.51.100.1' OR ipv4-addr:value = '203.0.113.33' OR ipv6-addr:value = '2001:db8:dead:beef:dead:beef:dead:1'] FOLLOWEDBY [domain-name:value = 'example.com']) WITHIN 600 SECONDS
 ```
 \
 The diagram below depicts a truncated version of the various STIX Patterning components in the above example.
@@ -12544,6 +12547,34 @@ and
 "artifact:payload_bin = h'7468697320697320612074657374'".
 ```
 
+### 9.6.5 Canonical Representation of Constants <a id="canonical-representation-of-constants"></a>
+
+Because string comparison is a code point comparison (see [section 9.6.2](#string-comparison)), two representations of the same value that differ in case or notation do not match. For example, <span class="stixliteral">[ipv4-addr:value = '198.51.100.1']</span> does not match an IPv4 Address object with the value <span class="stixliteral">198.51.100.1</span>, and <span class="stixliteral">[file:hashes.MD5 = '3773A88F65A5E780C8DFF9CDC3A056F3']</span> does not match a File object with the MD5 hash <span class="stixliteral">3773a88f65a5e780c8dff9cdc3a056f3</span>. An Indicator whose pattern uses a different representation than the Cyber-observable data it is evaluated against therefore fails to detect that data, without any error.
+
+To avoid this, the following rules apply:
+
+- Pattern producers **SHOULD** express string constants in the canonical representation recommended for the referenced property in [section 6](#stix-cyber-observable-objects). This applies in particular to:
+  - hash values in <span class="stixtype">hashes</span> properties ([section 2.8](#hashes));
+  - <span class="stixtype">domain-name</span> **value** ([section 6.4](#domain-name-object));
+  - <span class="stixtype">email-addr</span> **value** ([section 6.5](#email-address-object));
+  - <span class="stixtype">ipv4-addr</span> **value** ([section 6.8](#ipv4-address-object)) and <span class="stixtype">ipv6-addr</span> **value** ([section 6.9](#ipv6-address-object));
+  - <span class="stixtype">url</span> **value** ([section 6.15](#url-object));
+  - <span class="stixtype">windows-registry-key</span> **key** ([section 6.17](#windows-registry-key-object)).
+- Pattern producers **SHOULD** specify keys of <span class="stixtype">hashes</span> properties exactly as defined in the [<span class="stixvocab">hash-algorithm-ov</span>](#hashing-algorithm-vocabulary) open vocabulary (e.g., <span class="stixliteral">file:hashes.'SHA-256'</span>, not <span class="stixliteral">file:hashes.sha256</span>).
+- Before evaluating the <span class="stixliteral">=</span>, <span class="stixliteral">!=</span> and <span class="stixliteral">IN</span> operators against the properties listed above, pattern consumers **SHOULD** convert both the Cyber-observable value and the constant to the canonical representation for that property.
+- To match a single IPv4 or IPv6 address independent of notation, pattern producers **MAY** use the <span class="stixliteral">ISSUBSET</span> operator (see [section 9.6.1](#comparison-operators)), which compares the addresses rather than their string representations.
+- For properties whose values are case-insensitive by nature but for which no canonical case is defined (e.g., the remainder of a Windows registry key), pattern producers **MAY** use the <span class="stixliteral">MATCHES</span> operator with a case-insensitive regular expression.
+
+**Examples**
+
+```
+[file:hashes.'SHA-256' = 'ef537f25c895bfa782526529a9b63d97aa631564d5d789c2b765448c8635fb6c']
+
+[ipv4-addr:value = '198.51.100.1' OR ipv6-addr:value = '2001:db8:dead:beef:dead:beef:dead:1']
+
+[windows-registry-key:key MATCHES '(?i)^HKEY_CURRENT_USER\\\\Software\\\\CryptoLocker\\\\Files$']
+```
+
 ## 9.7 Object Path Syntax <a id="object-path-syntax"></a>
 
 Defined below is the syntax for addressing properties of SCOs within a STIX Pattern. The following notation is used throughout the definitions below:
@@ -12705,7 +12736,7 @@ AND [file:hashes.'SHA-256' = 'aec070645fe53ee3b3763059376134f058cc337247c978add1
 *Matching on Network Traffic with a particular destination*
 
 ```
-[network-traffic:dst_ref.type = 'ipv4-addr' AND network-traffic:dst_ref.value = '203.0.113.33/32']
+[network-traffic:dst_ref.type = 'ipv4-addr' AND network-traffic:dst_ref.value = '203.0.113.33']
 ```
 \
 *Matching on Malware Beaconing to a Domain Name*
@@ -12717,7 +12748,7 @@ AND [file:hashes.'SHA-256' = 'aec070645fe53ee3b3763059376134f058cc337247c978add1
 *Matching on a Domain Name with IPv4 Resolution*
 
 ```
-[domain-name:value = 'www.5z8.info' AND domain-name:resolves_to_refs[*].value = '198.51.100.1/32']
+[domain-name:value = 'www.5z8.info' AND domain-name:resolves_to_refs[*].value = '198.51.100.1']
 ```
 \
 *Matching on a URL*
@@ -12765,7 +12796,7 @@ AND [file:hashes.'SHA-256' = 'aec070645fe53ee3b3763059376134f058cc337247c978add1
 *Matching on a Network Traffic IP that is part of a particular Subnet*
 
 ```
-[network-traffic:dst_ref.value ISSUBSET '2001:0db8:dead:beef:0000:0000:0000:0000/64']
+[network-traffic:dst_ref.value ISSUBSET '2001:db8:dead:beef::/64']
 ```
 \
 *Matching on several different combinations of Malware Artifacts. Note the following pattern requires that both a file and registry key exist, or that one of two processes exist.*
@@ -17747,6 +17778,9 @@ Berners-Lee, T., Fielding, R., and L. Masinter, "Uniform Resource Identifier (UR
 **[RFC4648]** <a id="rfc4648"></a>  
 Josefsson, S., "The Base16, Base32, and Base64 Data Encodings", RFC 4648, DOI 10.17487/RFC4648, October 2006, http://www.rfc-editor.org/info/rfc4648.
 
+**[RFC5321]** <a id="rfc5321"></a>  
+Klensin, J., "Simple Mail Transfer Protocol", RFC 5321, DOI 10.17487/RFC5321, October 2008, https://www.rfc-editor.org/info/rfc5321.
+
 **[RFC5322]** <a id="rfc5322"></a>  
 Resnick, P., Ed., "Internet Message Format", RFC 5322, DOI 10.17487/RFC5322, October 2008, http://www.rfc-editor.org/info/rfc5322.
 
@@ -17755,6 +17789,9 @@ Phillips, A., Ed., and M. Davis, Ed., "Tags for Identifying Languages", BCP 47, 
 
 **[RFC5890]** <a id="rfc5890"></a>  
 Klensin, J., "Internationalized Domain Names for Applications (IDNA): Definitions and Document Framework", RFC 5890, DOI 10.17487/RFC5890, August 2010, http://www.rfc-editor.org/info/rfc5890.
+
+**[RFC5952]** <a id="rfc5952"></a>  
+Kawamura, S. and M. Kawashima, "A Recommendation for IPv6 Address Text Representation", RFC 5952, DOI 10.17487/RFC5952, August 2010, https://www.rfc-editor.org/info/rfc5952.
 
 **[RFC6234]** <a id="rfc6234"></a>  
 Eastlake 3rd, D. and T. Hansen, "US Secure Hash Algorithms (SHA and SHA-based HMAC and HKDF)", RFC 6234, DOI 10.17487/RFC6234, May 2011, http://www.rfc-editor.org/info/rfc6234.
