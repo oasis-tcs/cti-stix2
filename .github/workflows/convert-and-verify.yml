@@ -1,0 +1,31 @@
+# OASIS publication checks for the STIX 2.2 draft.
+#
+# Uses the reusable workflow from OASIS-Docs/publication-assurance
+# (docs/CONVERT-AND-VERIFY.md): it renders the Markdown to HTML and PDF at
+# its docs.oasis-open.org path, then runs the OASIS publication checks
+# (oasis_pub_check.py) on the rendered package. Reports are attached to the
+# run as artifacts; nothing is written to the repository.
+#
+# Manual only for now: the renderer reads the stage path from the cover's
+# "This stage" URL, the "## DD Month YYYY" date line and the copyright line,
+# and the draft's cover still says "TBD". Once the editors set the stage
+# (for example when cutting CSD01), add push / pull_request triggers.
+#
+# Report-only: blockers are listed but do not fail the run until the TC
+# turns on fail-on-blockers.
+
+name: Convert and verify
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  stix-v2_2:
+    uses: OASIS-Docs/publication-assurance/.github/workflows/convert-and-verify.yml@v1.18.0
+    with:
+      markdown: spec/drafts/v2.2   # must hold exactly one specification .md
+      schemas: "-"
+      # fail-on-blockers: true     # once the TC has resolved what the checks report
