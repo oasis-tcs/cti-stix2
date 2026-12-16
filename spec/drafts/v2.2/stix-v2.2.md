@@ -17495,7 +17495,7 @@ This example adds the property **translation_engine** to the <span class="stixty
 
 # Appendix D: Incident Availability Impact Mapping <a id="availability-impact-mapping"></a>
 
-This appendix defines mappings for availability and functional scales to be used by the availability impact property. A value of "Not Specified" in the table below means that the criticality property is not present.
+This appendix defines mappings for availability and functional scales to be used by the availability impact property. A value of "Not Specified" in the table below means that the availability impact property is not present.
 
 | **US-CERT** | **STIX Criticality Value** | **Range of Values** |
 | --- | --- | --- |
@@ -17533,7 +17533,7 @@ This appendix defines mappings for availability and functional scales to be used
 | 9 | 90 | 85-94 |
 | 10 | 100 | 95-100 |
 
-## Appendix E. Criticality Mapping <a id="criticality-mapping"></a>
+# Appendix E: Criticality Mapping <a id="criticality-mapping"></a>
 
 This appendix defines mappings for criticality scales to be used by the criticality property. A value of "Not Specified" in the table below means that the criticality property is not present.
 
