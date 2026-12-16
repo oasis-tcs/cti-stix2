@@ -20,9 +20,9 @@ https://docs.oasis-open.org/cti/stix/v2.1/errata01/csd01/stix-v2.1-errata01-csd0
 
 #### Latest stage:
 
-https://docs.oasis-open.org/cti/stix/v2.1/stix-v2.1.md (Authoritative) \
-https://docs.oasis-open.org/cti/stix/v2.1/stix-v2.1.html \
-https://docs.oasis-open.org/cti/stix/v2.1/stix-v2.1.pdf
+https://docs.oasis-open.org/cti/stix/v2.2/stix-v2.2.md (Authoritative) \
+https://docs.oasis-open.org/cti/stix/v2.2/stix-v2.2.html \
+https://docs.oasis-open.org/cti/stix/v2.2/stix-v2.2.pdf
 
 #### Technical Committee:
 
@@ -74,15 +74,15 @@ The key words "**MUST**", "**MUST NOT**", "**REQUIRED**", "**SHALL**", "**SHALL 
 
 When referencing this specification the following citation format should be used:
 
-**\[STI-v2.1-errata01\]**
+**\[STIX-v2.2\]**
 
-_STIX Version 2.1 Errata 01_. Edited by Rich Piazza, Emily Ratliff, Stephan Relitz and Christian Studer. 02 April 2025. OASIS Committee Specification Draft 01. <https://docs.oasis-open.org/cti/stix/v2.1/stix-v2.1.html>. Latest stage: <https://docs.oasis-open.org/cti/stix/v2.1/stix-v2.1.html>.
+_STIX Version 2.2_. Edited by Rich Piazza, Emily Ratliff, Stephan Relitz and Christian Studer. Latest stage: <https://docs.oasis-open.org/cti/stix/v2.2/stix-v2.2.html>.
 
 ---
 
 ## Notices
 
-Copyright © OASIS Open 2025. All Rights Reserved.
+Copyright © OASIS Open 2026. All Rights Reserved.
 
 All capitalized terms in the following text have the meanings assigned to them in the OASIS Intellectual Property Rights Policy (the "OASIS IPR Policy"). The full [Policy](https://www.oasis-open.org/policies-guidelines/ipr/) may be found at the OASIS website.
 
@@ -1957,7 +1957,7 @@ Each SDO and SCO has its own set of relationship types that are specified in the
 
 ## 3.8 Reserved Names <a id='reserved-names'></a>
 
-This section defines property names that are reserved for future revisions of this document. The property names defined in this section and any property name that is marked as <span class="strixtype">RESERVED</span> **MUST NOT** be used for the name of any Custom Property or be present in any STIX content conforming to this version of the specification.
+This section defines property names that are reserved for future revisions of this document. The property names defined in this section and any property name that is marked as <span class="stixtype">RESERVED</span> **MUST NOT** be used for the name of any Custom Property or be present in any STIX content conforming to this version of the specification.
 
 Properties that are currently reserved across all STIX Objects are:
 
@@ -4826,7 +4826,7 @@ To minimize the risk of a consumer compromising their system in parsing malware 
   <tr>
     <td><strong>malware_types</strong> (optional)</td>
     <td><span style="white-space: nowrap;"><span class="stixtype">list</span> of type <span class="stixtype">open-vocab</span></span></td>
-    <td>A set of categorizations for the malware being described.<br /><br />The values for this property <strong>SHOULD</strong> come from the <a href="malware-type-vocabulary"><span class="stixvocab">malware-type-ov</span></a> open vocabulary.</td>
+    <td>A set of categorizations for the malware being described.<br /><br />The values for this property <strong>SHOULD</strong> come from the <a href="#malware-type-vocabulary"><span class="stixvocab">malware-type-ov</span></a> open vocabulary.</td>
   </tr>
   <tr>
     <td><strong>is_family</strong> (optional)</td>
@@ -12232,7 +12232,7 @@ Observation Expressions comprise one or more Comparison Expressions, joined via 
 
 Observation Expressions **MUST** be delimited by left square bracket ('[' U+005b) and right square bracket (']' U+005d). One or more Observation Expression Qualifiers **MAY** be provided after the closing square bracket or closing parenthesis of an Observation Expression. Observation Expressions **MAY** be joined by Observation Operators.
 
-Individual Observation Expressions (e.g., <span class="stixalt">[a = b]</span>) match against a single Observation, i.e., a single STIX Observed Data instance. In cases where matching against multiple Observations is required, two or more Observation Expressions may be combined via Observation Operators, indicating that the pattern **MUST** be evaluated against two or more distinct Observations; however, in the case of <span class="sstixliteral">OR</span>, if the first Observation Expression evaluates to true, then evaluation **MUST** terminate and return <span class="sstixliteral">true</span>.
+Individual Observation Expressions (e.g., <span class="stixalt">[a = b]</span>) match against a single Observation, i.e., a single STIX Observed Data instance. In cases where matching against multiple Observations is required, two or more Observation Expressions may be combined via Observation Operators, indicating that the pattern **MUST** be evaluated against two or more distinct Observations; however, in the case of <span class="stixliteral">OR</span>, if the first Observation Expression evaluates to true, then evaluation **MUST** terminate and return <span class="stixliteral">true</span>.
 
 When matching an Observation against an Observation Expression, all Comparison Expressions contained within the Observation Expression **MUST** start matching against the same SCO in the Observation. That is, when resolving object paths of each Comparison Expression, the <object-type>:<property_name> **MUST** start from the same SCO. Different SCO’s may ultimately be used in matching, but they **MUST** be referenced from the same, single SCO.
 
@@ -12638,6 +12638,8 @@ directory:contains_refs[*].name
 ```
 
 ## 9.8. Examples <a id="examples"></a>
+
+This section is non-normative.
 
 Note: the examples below are **NOT** JSON encoded. This means that some characters, like double quotes, are not escaped, though they will be when encoded in a JSON string.
 
@@ -13184,11 +13186,11 @@ An enumeration of encryption algorithms for sharing defanged and/or confidential
   </tr>
   <tr>
     <td><span style="white-space: nowrap;"><span class="stixliteral">AES-256-GCM</span></span></td>
-    <td>Specifies the AES-256-GCM cipher, as defined in [<a href="nist-sp800-380">NIST SP800-38D</a>].</td>
+    <td>Specifies the AES-256-GCM cipher, as defined in [<a href="#nist-sp800-38d">NIST SP800-38D</a>].</td>
   </tr>
   <tr>
     <td><span style="white-space: nowrap;"><span class="stixliteral">ChaCha20-Poly1305</span></span></td>
-    <td>Specifies the ChaCha20-Poly1305 stream cipher, as defined in [<a href="rfc7539">RFC7539</a>].</td>
+    <td>Specifies the ChaCha20-Poly1305 stream cipher, as defined in [<a href="#rfc7539">RFC7539</a>].</td>
   </tr>
   <tr>
     <td><span style="white-space: nowrap;"><span class="stixliteral">mime-type-indicated</span></span></td>
@@ -16945,6 +16947,8 @@ This following relationship summary table is provided as a convenience. If there
 
 # Appendix C: Additional Examples <a id="additional-examples"></a>
 
+(This appendix does not form an integral part of this Specification and is informational.)
+
 ## C.1 Infrastructure Additional Examples <a id="infrastructure-additional-examples"></a>
 
 ### C.1.1 Malware & Target List Hosting Domain <a id="malware-target-list-hosting-domain"></a>
@@ -17491,7 +17495,7 @@ This example adds the property **translation_engine** to the <span class="stixty
 
 # Appendix D: Incident Availability Impact Mapping <a id="availability-impact-mapping"></a>
 
-This appendix defines mappings for availability and functional scales to be used by the availability impact property. A value of "Not Specified" in the table below means that the criticality property is not present.
+This appendix defines mappings for availability and functional scales to be used by the availability impact property. A value of "Not Specified" in the table below means that the availability impact property is not present.
 
 | **US-CERT** | **STIX Criticality Value** | **Range of Values** |
 | --- | --- | --- |
@@ -17529,7 +17533,7 @@ This appendix defines mappings for availability and functional scales to be used
 | 9 | 90 | 85-94 |
 | 10 | 100 | 95-100 |
 
-## Appendix E. Criticality Mapping <a id="criticality-mapping"></a>
+# Appendix E: Criticality Mapping <a id="criticality-mapping"></a>
 
 This appendix defines mappings for criticality scales to be used by the criticality property. A value of "Not Specified" in the table below means that the criticality property is not present.
 
@@ -17855,6 +17859,8 @@ YARA: The pattern matching swiss knife for malware researchers (and everyone els
 
 # Appendix H: Acknowledgments <a id="acknowledgments"></a>
 
+(This appendix does not form an integral part of this Specification and is informational.)
+
 **STIX Subcommitee Chairs**:
 
 Christian Studer, CIRCL
@@ -18147,6 +18153,8 @@ Stephen Banghart, US NIST
 
 # Appendix I: Revision History <a id="revision-history"></a>
 
+(This appendix does not form an integral part of this Specification and is informational.)
+
 <table border="1" cellspacing="0" cellpadding="6">
   <tr>
     <th><span class="stixtr">Revision</span></th>
@@ -18242,7 +18250,9 @@ Stephen Banghart, US NIST
 
 # Appendix J: Notices <a id="notices"></a>
 
-Copyright © OASIS Open 2025. All Rights Reserved.
+(This appendix does not form an integral part of this Specification and is informational.)
+
+Copyright © OASIS Open 2026. All Rights Reserved.
 
 All capitalized terms in the following text have the meanings assigned to them in the OASIS Intellectual Property Rights Policy (the "OASIS IPR Policy"). The full Policy may be found at the OASIS website: [https://www.oasis-open.org/policies-guidelines/ipr/].
 
