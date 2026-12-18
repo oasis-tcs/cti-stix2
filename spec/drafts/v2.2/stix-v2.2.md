@@ -1981,7 +1981,7 @@ Certain string properties in STIX Cyber-observable Objects may contain an additi
 ```JSON
 {
   "type": "file",
-  "id": "file-1389b98d-a3d3-5190-a996-716fd444059a",
+  "id": "file--af406104-9ab8-57c7-9f8e-0898240d684a",
   "hashes": {
     "SHA-256": "effb46bba03f6c8aea5c653f9cf984f170dcdd3bbbe2ff6843c3e5da0e698766"
   },
@@ -2004,7 +2004,7 @@ Each Predefined Object Extension can be defined at most once on a given STIX Obj
 {
   "type": "file",
   "spec_version": "2.2",
-  "id": "file--1b40e321-ae73-5637-bd97-33c35a86b80d",
+  "id": "file--2e202cb3-6639-5fa4-8700-57ad24b9e246",
   "hashes": {
     "MD5": "3773a88f65a5e780c8dff9cdc3a056f3"
   },
@@ -7508,7 +7508,7 @@ The Directory object represents the properties common to a file system directory
   {
     "type": "directory",
     "spec_version": "2.2",
-    "id": "directory--168f4813-8b44-5c5f-b3c2-3218a609d68a",
+    "id": "directory--1c4a6ec8-020e-54fa-ba59-ad97d4b4428b",
     "path": "System32",
     "parent_directory_ref": "directory--30b6c25d-82f4-51af-a3c8-51cb692dfd0a"
   }
@@ -8211,7 +8211,7 @@ In this example, the file name would have originally appeared using the bytes 71
   {
     "type": "file",
     "spec_version": "2.2",
-    "id": "file--39643577-13b7-5f21-9584-df7e7c33f357",
+    "id": "file--362a53af-9834-500e-8f3b-b73e83206cdd",
     "hashes": {
       "SHA-256": "ceafbfd424be2ca4a5f0402cae090dda2fb0526cf521b60b60077c0f622b285a"
     },
@@ -9487,7 +9487,7 @@ To allow for use cases where a source or destination address may be sensitive an
   {
     "type": "network-traffic",
     "spec_version": "2.2",
-    "id": "network-traffic--6e0cb830-0305-57d4-8536-7be874d42005",
+    "id": "network-traffic--4292dccf-844d-5aa2-a8c2-285ed7a90c02",
     "src_ref": "ipv4-addr--9cf4a8ec-7640-5f40-a006-79942896168b",
     "dst_ref": "ipv4-addr--28bb3599-77cd-5a82-a950-b5bc3caf07c4",
     "protocols": [
@@ -9510,7 +9510,7 @@ To allow for use cases where a source or destination address may be sensitive an
   {
     "type": "network-traffic",
     "spec_version": "2.2",
-    "id": "network-traffic--c695ada6-5d5d-5446-a661-935874e1d058",
+    "id": "network-traffic--63e14605-0d23-5c83-a805-5b4c3feefca0",
     "dst_ref": "domain-name--bedb4899-d24b-5401-bc86-8f6b4cc18ec7",
     "protocols": [
       "ipv4",
@@ -9540,7 +9540,7 @@ To allow for use cases where a source or destination address may be sensitive an
   {
     "type": "network-traffic",
     "spec_version": "2.2",
-    "id": "network-traffic--44eb3012-751d-5c12-b9ba-1506e42e26ef",
+    "id": "network-traffic--b73c5916-7670-5d2a-a5d2-9893707a48fc",
     "src_ref": "ipv4-addr--ad74bc22-43d2-52ed-890e-7d382f58e1eb",
     "dst_ref": "ipv4-addr--826fe3cb-56b0-5620-9d30-4c17ed7b24e3",
     "protocols": [
@@ -9582,7 +9582,7 @@ To allow for use cases where a source or destination address may be sensitive an
   {
     "type": "network-traffic",
     "spec_version": "2.2",
-    "id": "network-traffic--372c0c73-777a-50de-bc3a-92cc72fcf7dd",
+    "id": "network-traffic--37fb70d2-f797-5de2-b914-5057b9334eeb",
     "src_ref": "ipv4-addr--9cf4a8ec-7640-5f40-a006-79942896168b",
     "dst_ref": "ipv4-addr--ad74bc22-43d2-52ed-890e-7d382f58e1eb",
     "src_port": 2487,
@@ -9594,13 +9594,13 @@ To allow for use cases where a source or destination address may be sensitive an
     "src_byte_count": 35779,
     "dst_byte_count": 935750,
     "encapsulates_refs": [
-      "network-traffic--8dce0dc4-f5ea-5313-8e6c-03646d419b6a"
+      "network-traffic--ddebd3a7-abe2-502c-9a70-762af19d40bf"
     ]
   },
   {
     "type": "network-traffic",
     "spec_version": "2.2",
-    "id": "network-traffic--8dce0dc4-f5ea-5313-8e6c-03646d419b6a",
+    "id": "network-traffic--ddebd3a7-abe2-502c-9a70-762af19d40bf",
     "src_ref": "ipv4-addr--9cf4a8ec-7640-5f40-a006-79942896168b",
     "dst_ref": "ipv4-addr--a2935766-2522-5939-9513-cc3536f212a3",
     "src_port": 24678,
@@ -9612,7 +9612,7 @@ To allow for use cases where a source or destination address may be sensitive an
     ],
     "src_packets": 14356,
     "dst_packets": 14356,
-    "encapsulated_by_ref": "network-traffic--372c0c73-777a-50de-bc3a-92cc72fcf7dd"
+    "encapsulated_by_ref": "network-traffic--37fb70d2-f797-5de2-b914-5057b9334eeb"
   }
 ]
 ```
@@ -9642,7 +9642,7 @@ To allow for use cases where a source or destination address may be sensitive an
   {
     "type": "network-traffic",
     "spec_version": "2.2",
-    "id": "network-traffic--fc1686c0-b36e-5041-9ce4-c8df9cf10d6d",
+    "id": "network-traffic--3344ecf8-eaf9-5d53-943a-57487b68c451",
     "src_ref": "ipv4-addr--ad74bc22-43d2-52ed-890e-7d382f58e1eb",
     "dst_ref": "ipv4-addr--13cba85b-1780-5517-b600-7b6546cfd760",
     "src_port": 2487,
@@ -9655,13 +9655,13 @@ To allow for use cases where a source or destination address may be sensitive an
     "src_byte_count": 35779,
     "dst_byte_count": 935750,
     "encapsulates_refs": [
-      "network-traffic--27ed09d5-f85a-5a8e-8590-49a91d7e510e"
+      "network-traffic--0431cc83-ba12-56bd-8e93-8825d6e3f941"
     ]
   },
   {
     "type": "network-traffic",
     "spec_version": "2.2",
-    "id": "network-traffic--27ed09d5-f85a-5a8e-8590-49a91d7e510e",
+    "id": "network-traffic--0431cc83-ba12-56bd-8e93-8825d6e3f941",
     "src_ref": "ipv4-addr--13cba85b-1780-5517-b600-7b6546cfd760",
     "dst_ref": "ipv4-addr--23476ffc-8715-5eee-bd37-2f204b7db486",
     "src_port": 24678,
@@ -9674,7 +9674,7 @@ To allow for use cases where a source or destination address may be sensitive an
     ],
     "src_packets": 14356,
     "dst_packets": 14356,
-    "encapsulated_by_ref": "network-traffic--fc1686c0-b36e-5041-9ce4-c8df9cf10d6d"
+    "encapsulated_by_ref": "network-traffic--3344ecf8-eaf9-5d53-943a-57487b68c451"
   }
 ]
 ```
@@ -9741,7 +9741,7 @@ The HTTP request extension specifies a default extension for capturing network t
   {
     "type": "network-traffic",
     "spec_version": "2.2",
-    "id": "network-traffic--fdd6dbda-a206-52fe-b19b-64d908748850",
+    "id": "network-traffic--8cfd806e-0ece-5001-a8e9-e266cff4822f",
     "dst_ref": "ipv4-addr--165070a8-c561-58a8-8659-fce2f255c2c0",
     "protocols": [
       "tcp",
@@ -9810,7 +9810,7 @@ The ICMP extension specifies a default extension for capturing network traffic p
   {
     "type": "network-traffic",
     "spec_version": "2.2",
-    "id": "network-traffic--4f156a67-4efc-58fb-b0a7-f2612927a37d",
+    "id": "network-traffic--e39b7ed3-feb9-53ae-9667-224879499d87",
     "src_ref": "ipv4-addr--4b8ed646-46df-5a9c-b5a6-b3ae128f35a6",
     "dst_ref": "ipv4-addr--826fe3cb-56b0-5620-9d30-4c17ed7b24e3",
     "protocols": [
@@ -9892,7 +9892,7 @@ The Network Socket extension specifies a default extension for capturing network
   {
     "type": "network-traffic",
     "spec_version": "2.2",
-    "id": "network-traffic--59d8852c-0c68-5e0c-8ae2-f3c46bd7b1df",
+    "id": "network-traffic--0939c7eb-f0a4-5117-b5dc-2133fd8c3e2b",
     "src_ref": "ipv4-addr--9cf4a8ec-7640-5f40-a006-79942896168b",
     "src_port": 223,
     "protocols": [
@@ -9959,7 +9959,7 @@ An object using the TCP Extension **MUST** contain at least one property from th
   {
     "type": "network-traffic",
     "spec_version": "2.2",
-    "id": "network-traffic--47b27c77-4272-563f-91ca-87e2a4afd6ef",
+    "id": "network-traffic--31c81587-c2fd-55d7-b78a-7296869e319d",
     "src_ref": "ipv4-addr--f85034be-e4ad-5153-aa6b-79c450eb25b3",
     "dst_ref": "ipv4-addr--72073c96-1246-5058-8e5c-6ca59d656dee",
     "src_port": 3372,
@@ -17062,10 +17062,10 @@ This following relationship summary table is provided as a convenience. If there
     "modified": "2017-03-16T10:29:55.000Z",
     "relationship_type": "consists-of",
     "source_ref": "infrastructure--78cc7b4b-c6ab-40d1-82eb-95a3059641da",
-    "target_ref": "ipv4-addr--2ccfc50f-b0f0-5e06-ba9b-2aa51e23af61"
+    "target_ref": "ipv4-addr--00f9d910-8d7b-53ca-abee-e556984ba08a"
   },
   {
-    "id": "ipv4-addr--2ccfc50f-b0f0-5e06-ba9b-2aa51e23af61",
+    "id": "ipv4-addr--00f9d910-8d7b-53ca-abee-e556984ba08a",
     "type": "ipv4-addr",
     "value": "198.51.100.4"
   },
@@ -17077,10 +17077,10 @@ This following relationship summary table is provided as a convenience. If there
     "modified": "2017-03-16T10:33:14.000Z",
     "relationship_type": "consists-of",
     "source_ref": "infrastructure--78cc7b4b-c6ab-40d1-82eb-95a3059641da",
-    "target_ref": "ipv4-addr--3073f2be-0e15-5f42-b81d-495938860cd5"
+    "target_ref": "ipv4-addr--12592121-be4c-5a93-a813-5a5af16e50db"
   },
   {
-    "id": "ipv4-addr--3073f2be-0e15-5f42-b81d-495938860cd5",
+    "id": "ipv4-addr--12592121-be4c-5a93-a813-5a5af16e50db",
     "type": "ipv4-addr",
     "value": "198.51.100.7"
   }
@@ -17134,10 +17134,10 @@ This following relationship summary table is provided as a convenience. If there
     "modified": "2016-11-25T09:46:09.000Z",
     "relationship_type": "consists-of",
     "source_ref": "infrastructure--e4ed271e-e023-45db-99e6-1f912e79bd06",
-    "target_ref": "domain-name--a56780a5-93a5-5047-97ab-6900d2441bca"
+    "target_ref": "domain-name--427e3664-0043-5865-b454-97df26649bde"
   },
   {
-    "id": "domain-name--a56780a5-93a5-5047-97ab-6900d2441bca",
+    "id": "domain-name--427e3664-0043-5865-b454-97df26649bde",
     "type": "domain-name",
     "value": "control.example.com"
   },
@@ -17158,10 +17158,10 @@ This following relationship summary table is provided as a convenience. If there
     "modified": "2016-11-18T08:27:37.000Z",
     "relationship_type": "consists-of",
     "source_ref": "infrastructure--a3536537-456a-47b5-84dc-fb7c340959e8",
-    "target_ref": "ipv4-addr--182726c7-ba5e-5f77-97ef-378365bd0b79"
+    "target_ref": "ipv4-addr--6c83081b-13af-5e30-ba30-6f401772a083"
   },
   {
-    "id": "ipv4-addr--182726c7-ba5e-5f77-97ef-378365bd0b79",
+    "id": "ipv4-addr--6c83081b-13af-5e30-ba30-6f401772a083",
     "type": "ipv4-addr",
     "value": "198.51.100.8"
   },
@@ -17226,10 +17226,10 @@ This following relationship summary table is provided as a convenience. If there
     "modified": "2016-11-25T09:46:09.000Z",
     "relationship_type": "consists-of",
     "source_ref": "infrastructure--33588e0e-2bab-430e-9073-cacf704ea1e7",
-    "target_ref": "domain-name--224dd5a2-d2db-5b8d-91f9-124a0c0c8546"
+    "target_ref": "domain-name--7072ad6a-eb50-5e32-a1f4-91c62bcec0f1"
   },
   {
-    "id": "domain-name--224dd5a2-d2db-5b8d-91f9-124a0c0c8546",
+    "id": "domain-name--7072ad6a-eb50-5e32-a1f4-91c62bcec0f1",
     "type": "domain-name",
     "value": "foo.example.com"
   },
